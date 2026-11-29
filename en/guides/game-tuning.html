@@ -560,6 +560,13 @@
                 <div class="info-box">
                     <strong>XeSS vs FSR 4 in OptiScaler:</strong> OptiScaler supports FSR 4 on Intel XMX (FSR 4 XMX / Light), but native XeSS stays faster on Lunar Lake: 2+ ms per frame vs 5+ ms for FSR 4 XMX.
                 </div>
+                <div class="info-box" style="margin-top: 12px;">
+                    <strong>Frame Generation on Intel Arc:</strong>
+                    <ul style="margin: 8px 0 0 18px; padding: 0;">
+                        <li><strong>XeSS FG (Primary choice):</strong> processes frames on hardware XMX engines without stealing GPU render time, preserving maximum FPS and image clarity. Works best at native <strong>1920x1200</strong>: lowering desktop resolution with GPU display scaling adds input latency and micro-stutter. To gain FPS, lower the in-game upscaler preset instead (XeSS Quality, Balanced, or Performance).</li>
+                        <li><strong>FSR FG:</strong> processes frames on general shader cores, consuming compute budget and reducing baseline render rate. It maintains smooth frame pacing when downscaled via GPU display scaling, but image clarity degrades with visible noise.</li>
+                    </ul>
+                </div>
                 <div class="warning-box">
                     <strong>Security:</strong> never use OptiClick in online games with anti-cheat (Easy Anti-Cheat, BattlEye, Ricochet): replacing <code>dxgi.dll</code> risks bans.
                 </div>

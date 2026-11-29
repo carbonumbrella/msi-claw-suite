@@ -560,6 +560,13 @@
                 <div class="info-box">
                     <strong>XeSS против FSR 4 в OptiScaler:</strong> OptiScaler позволяет запускать FSR 4 на XMX (профили FSR 4 XMX и FSR 4 Light), но на Lunar Lake нативный XeSS выгоднее: 2+ мс на кадр против 5+ мс у FSR 4 XMX.
                 </div>
+                <div class="info-box" style="margin-top: 12px;">
+                    <strong>Генерация кадров на Intel Arc:</strong>
+                    <ul style="margin: 8px 0 0 18px; padding: 0;">
+                        <li><strong>XeSS FG (основной выбор):</strong> считает кадры на аппаратных блоках XMX, поэтому не отбирает ресурсы у игры, дает максимум FPS и сохраняет четкую картинку. Лучше всего работает в родном разрешении экрана <strong>1920x1200</strong>: если понизить разрешение рабочего стола и включить масштабирование видеоадаптером, появится задержка ввода и микролаги. Для повышения частоты кадров снижайте профиль самого апскейлера в игре (XeSS Quality, Balanced или Performance).</li>
+                        <li><strong>FSR FG:</strong> считает кадры на обычных графических ядрах, тратит на это вычислительную мощность и снижает базовую производительность. При понижении разрешения дисплея сохраняет плавность, но картинка заметно рассыпается и шумит.</li>
+                    </ul>
+                </div>
                 <div class="warning-box">
                     <strong>Безопасность:</strong> не ставьте OptiClick в сетевые игры с античитами (Easy Anti-Cheat, BattlEye, Ricochet): замена <code>dxgi.dll</code> грозит баном.
                 </div>
