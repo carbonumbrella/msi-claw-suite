@@ -950,9 +950,7 @@
                 <li><a href="#resolutions">16:10 Resolutions</a></li>
                 <li><a href="#optimize">OS Debloat</a></li>
                 <li><a href="#apps">Utilities</a></li>
-                <li><a href="#overview">Comparison</a></li>
                 <li><a href="#calibration">Calibration</a></li>
-                <li><a href="#downloads">Downloads</a></li>
             </ul>
         </div>
     </header>
@@ -970,7 +968,7 @@
             <div class="hero-actions">
                 <a href="guides/setup-guide.html" class="btn btn-primary">Clean Setup Guide →</a>
                 <a href="#guides" class="btn btn-secondary">Knowledge Base</a>
-                <a href="#downloads" class="btn btn-secondary">Downloads</a>
+                <a href="#apps" class="btn btn-secondary">Apps</a>
                 <a href="#resolutions" class="btn btn-secondary">16:10 Resolutions</a>
                 <a href="#optimize" class="btn btn-secondary">OS Debloat</a>
             </div>
@@ -997,91 +995,6 @@
     </section>
 
     <!-- Comparison Overview -->
-    <section id="overview">
-        <div class="container">
-            <div class="section-header">
-                <h2>System Configuration Comparison</h2>
-                <p>Factory Windows 11 vs tuned handheld setup.</p>
-            </div>
-
-            <div class="swipe-hint">
-                <span>⇄</span> Swipe sideways to view the full table
-            </div>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Parameter</th>
-                            <th>Factory Default</th>
-                            <th>Optimized State</th>
-                            <th>Module</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Intermediate Resolutions</strong></td>
-                            <td>1680x1050 (1.143x) and 1440x900 (1.333x)</td>
-                            <td>1600x1000 (1.20x) and 1536x960 (1.25x / 80%)</td>
-                            <td><a href="#resolutions">MSI Claw Resolution Pack</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Resolution Switching</strong></td>
-                            <td>Windows Display Settings</td>
-                            <td>ClawTweaks quick dropdown (Game Bar)</td>
-                            <td><a href="#resolutions">ClawTweaks Patch</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sleep Mode</strong></td>
-                            <td>S0 Modern Standby: background tasks, heat, and drain</td>
-                            <td>S4 Hibernation: full power-off, 0% drain</td>
-                            <td><a href="#optimize">Optimize-Handheld</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Windows Idle RAM</strong></td>
-                            <td>Over 5.7 GB (base services alone)</td>
-                            <td>Around 3.5 GB (more shared VRAM pool)</td>
-                            <td><a href="#optimize">Optimize-Handheld</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Screen Auto-Rotation</strong></td>
-                            <td>Broken (Simple Device Orientation sensor only)</td>
-                            <td>WinRT sensor poll and OS rotation</td>
-                            <td><a href="#apps">kbdhaptic</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Stick &amp; Button Lighting</strong></td>
-                            <td>Static MSI Center presets</td>
-                            <td>Screen-reactive GPU Ambilight (~1.5% of one CPU core)</td>
-                            <td><a href="#apps">ClawAmbilight</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Keyboard Haptics</strong></td>
-                            <td>No tactile feedback</td>
-                            <td>XInput motor pulse on every key tap</td>
-                            <td><a href="#apps">kbdhaptic</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Voice &amp; Dictation</strong></td>
-                            <td>Absent or cloud-based</td>
-                            <td>Local Whisper (small int8 default) on Intel NPU</td>
-                            <td><a href="#apps">SaySo</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>VRR Range &amp; LFC</strong></td>
-                            <td><code>COMPATIBLE</code> profile (60..120 Hz, LFC below 60 FPS)</td>
-                            <td><code>EXCELLENT</code> profile (48..120 Hz) and LFC control</td>
-                            <td><a href="#apps">ArcSyncSwitch</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="note-box">
-                <strong>Note:</strong> Base Windows services alone use over 5.7 GB out of the box. Storefronts and overlays raise idle usage further, shrinking the shared GPU pool.
-            </div>
-        </div>
-    </section>
 
     <!-- Custom Resolutions -->
     <section id="resolutions">
@@ -1215,13 +1128,7 @@
                         <img src="../assets/img/sayso-main.png" alt="SaySo Settings Window on MSI Claw">
                     </div>
                     <div class="app-text">
-                        <p>Local voice dictation and commands on Intel NPU (<code>small int8</code> default, optional <code>large-v3-turbo fp16</code>).</p>
-                        <ul class="app-features">
-                            <li>Hold-to-talk dictation with voice edits ("delete word", "replace with") without cloud latency</li>
-                            <li>TDP, fan, and game pause control via ClawTweaks integration</li>
-                            <li>M1/M2 paddle binding and per-game profiles</li>
-                            <li>Bilingual UI (EN / RU) with automatic Windows language detection</li>
-                        </ul>
+                        <p>Local voice dictation and commands on Intel NPU (<code>small int8</code> and <code>large-v3-turbo fp16</code>), M1/M2 paddle binding, and game profile control without cloud latency.</p>
                         <div class="app-actions">
                             <a href="https://github.com/carbonumbrella/sayso" target="_blank" class="btn btn-secondary">SaySo Repository on GitHub</a>
                         </div>
@@ -1240,12 +1147,7 @@
                         <img src="../assets/img/ambilight-main.png" alt="ClawAmbilight Control Panel">
                     </div>
                     <div class="app-text">
-                        <p>Screen-reactive LED lighting for stick rings and ABXY via DXGI and GPU mipmap averaging (~1.5% of one CPU core).</p>
-                        <ul class="app-features">
-                            <li>Ambient, Vibrant, Buttons Only, and Joy-Con preset modes</li>
-                            <li>Direct HID <code>0x0F</code> RAM writes with zero flash wear</li>
-                            <li>Eco battery polling and bilingual UI (EN / RU)</li>
-                        </ul>
+                        <p>Screen-reactive LED lighting for stick rings and ABXY via DXGI and direct HID <code>0x0F</code> RAM writes with zero flash wear (~1.5% of one CPU core).</p>
                         <div class="app-actions">
                             <a href="https://github.com/carbonumbrella/claw-ambilight" target="_blank" class="btn btn-secondary">ClawAmbilight Repository on GitHub</a>
                         </div>
@@ -1264,19 +1166,14 @@
                         <img src="../assets/img/kbdhaptic-main.png" alt="kbdhaptic Configuration Window">
                     </div>
                     <div class="app-text">
-                        <p>Adds tactile rumble feedback for touch keyboard typing and restores screen auto-rotation on Windows 11.</p>
-                        <ul class="app-features">
-                            <li>XInput motor pulses per keystroke via <code>IFrameworkInputPane</code></li>
-                            <li>Explorer gamepad navigation (A: open, B: back, Y: up, X: menu)</li>
-                            <li>Auto-rotation via WinRT <code>Simple Device Orientation</code> and <code>ChangeDisplaySettingsEx</code> synced with Windows Auto-Rotate lock</li>
-                            <li>Bilingual UI (EN / RU)</li>
-                        </ul>
+                        <p>Tactile XInput rumble feedback for touch keyboard typing, Explorer gamepad navigation, and screen auto-rotation fix on Windows 11.</p>
                         <div class="app-actions">
                             <a href="https://github.com/carbonumbrella/kbdhaptic" target="_blank" class="btn btn-secondary">kbdhaptic Repository on GitHub</a>
                         </div>
                     </div>
                 </div>
             </div>
+
             <!-- ArcSyncSwitch -->
             <div class="app-card">
                 <div class="app-card-header">
@@ -1288,16 +1185,25 @@
                         <img src="../assets/img/arcsync-preview.png" alt="ArcSyncSwitch Control Window">
                     </div>
                     <div class="app-text">
-                        <p>Switches Intel VRR and LFC profiles: lifts the 60..120 Hz clamp to unlock hardware 48..120 Hz without EDID changes.</p>
-                        <ul class="app-features">
-                            <li>Switches driver to <code>EXCELLENT</code> (48..120 Hz) via <code>ControlLib.dll</code></li>
-                            <li>Preserves custom 1600x1000 and 1536x960 resolutions</li>
-                            <li>Independent LFC flag toggling via <code>D3DKMTEscape</code></li>
-                            <li>Silent logon task (<code>--apply</code>) with zero background process</li>
-                            <li>Bilingual UI (EN / RU)</li>
-                        </ul>
+                        <p>Switches Intel VRR to 48..120 Hz via <code>ControlLib.dll</code> and toggles LFC flags via <code>D3DKMTEscape</code> without EDID edits or background processes.</p>
                         <div class="app-actions">
                             <a href="https://github.com/carbonumbrella/arcsync-switch" target="_blank" class="btn btn-secondary">ArcSyncSwitch Repository on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ClawSleep -->
+            <div class="app-card">
+                <div class="app-card-header">
+                    <span class="app-badge">Modern Standby • S4 • Kernel-Power 507 • v0.9.0 beta</span>
+                    <h3>ClawSleep: Sleep Profiles, Hibernation &amp; Wake Audit</h3>
+                </div>
+                <div class="app-card-content">
+                    <div class="app-text">
+                        <p>Manages sleep profiles (<code>Portable</code>, <code>Hibernate</code>, <code>Sleep Everywhere</code>), separate AC/DC timers, wake-armed devices and <code>WakeToRun</code> tasks audit, plus <code>Kernel-Power 507</code> wake log without background services.</p>
+                        <div class="app-actions">
+                            <a href="https://github.com/carbonumbrella/claw-sleep" target="_blank" class="btn btn-secondary">ClawSleep Repository on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -1430,97 +1336,6 @@
     </section>
 
     <!-- Downloads -->
-    <section id="downloads">
-        <div class="container">
-            <div class="section-header">
-                <h2>Download Catalog</h2>
-                <p>First-party MIT tools and official third-party GitHub releases.</p>
-            </div>
-
-            <div class="swipe-hint">
-                <span>⇄</span> Swipe sideways to view all download links
-            </div>
-
-            <div class="downloads-table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Component</th>
-                            <th>Description</th>
-                            <th>Version</th>
-                            <th>Download</th>
-                            <th>Repository</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>MSI Claw Resolution Pack</strong></td>
-                            <td>1600x1000 &amp; 1536x960 modes, EDID_OVERRIDE, ClawTweaks patch</td>
-                            <td><span class="tag-version">v1.0.0</span></td>
-                            <td><a href="https://github.com/carbonumbrella/handheld-resolution-pack/releases/tag/v1.0.1" target="_blank" class="btn-download-link">Download ZIP (v1.0.1)</a></td>
-                            <td><a href="https://github.com/carbonumbrella/handheld-resolution-pack" target="_blank">handheld-resolution-pack</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Display Color Profile (ICC / ICM)</strong></td>
-                            <td>CSW PN8007QB1-2 calibration (6500K sRGB) by Notebookcheck</td>
-                            <td><span class="tag-version">CSW0801</span></td>
-                            <td><a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm" class="btn-download-link">Download ICM (26 KB)</a></td>
-                            <td><a href="https://www.notebookcheck.net/MSI-Claw-8-AI-review-The-best-gaming-handheld-thanks-to-Intel-Lunar-Lake.974004.0.html" target="_blank">notebookcheck.net ↗</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Optimize-Handheld</strong></td>
-                            <td>Windows 11 debloat, Recall/AI removal, BitLocker, S4 hibernation, 16 GB pagefile, GPU scaling</td>
-                            <td><span class="tag-version">v1.2.0</span></td>
-                            <td><a href="https://github.com/carbonumbrella/optimize-handheld/releases/tag/v1.2.0" target="_blank" class="btn-download-link">Download ZIP (v1.2.0)</a></td>
-                            <td><a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">optimize-handheld</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>SaySo</strong></td>
-                            <td>Local voice assistant and dictation on Intel NPU (Whisper, EN / RU)</td>
-                            <td><span class="tag-version">v0.3.17</span></td>
-                            <td><a href="https://github.com/carbonumbrella/sayso/releases" target="_blank" class="btn-download-link">Installer EXE</a></td>
-                            <td><a href="https://github.com/carbonumbrella/sayso" target="_blank">sayso</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>ClawAmbilight</strong></td>
-                            <td>Screen-reactive stick &amp; ABXY Ambilight (~1.5% CPU, EN / RU)</td>
-                            <td><span class="tag-version">v0.9.9</span></td>
-                            <td><a href="https://github.com/carbonumbrella/claw-ambilight/releases" target="_blank" class="btn-download-link">Installer EXE</a></td>
-                            <td><a href="https://github.com/carbonumbrella/claw-ambilight" target="_blank">claw-ambilight</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>kbdhaptic</strong></td>
-                            <td>Touch keyboard haptics and display auto-rotation (EN / RU)</td>
-                            <td><span class="tag-version">v0.9.3</span></td>
-                            <td><a href="https://github.com/carbonumbrella/kbdhaptic/releases" target="_blank" class="btn-download-link">Download ZIP</a></td>
-                            <td><a href="https://github.com/carbonumbrella/kbdhaptic" target="_blank">kbdhaptic</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>ArcSyncSwitch</strong></td>
-                            <td>Unlocks 48..120 Hz VRR and LFC toggles without EDID changes (EN / RU)</td>
-                            <td><span class="tag-version">v1.0.0</span></td>
-                            <td><a href="https://github.com/carbonumbrella/arcsync-switch/releases" target="_blank" class="btn-download-link">Installer EXE</a></td>
-                            <td><a href="https://github.com/carbonumbrella/arcsync-switch" target="_blank">arcsync-switch</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>ClawTweaks</strong> <span class="tag-external">Third-party</span></td>
-                            <td>Xbox Game Bar widget: TDP, fan curves, resolutions, overlay</td>
-                            <td><span class="tag-version">GitHub</span></td>
-                            <td><a href="https://github.com/enterTheVoidCode/ClawTweaks/releases" target="_blank" class="btn-download-link">GitHub Releases ↗</a></td>
-                            <td><a href="https://github.com/enterTheVoidCode/ClawTweaks" target="_blank">enterTheVoidCode/ClawTweaks ↗</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong>OptiClick</strong> <span class="tag-external">Third-party</span></td>
-                            <td>One-click OptiScaler injection for XeSS and frame generation</td>
-                            <td><span class="tag-version">GitHub</span></td>
-                            <td><a href="https://github.com/onehoon/OptiClick/releases" target="_blank" class="btn-download-link">GitHub Releases ↗</a></td>
-                            <td><a href="https://github.com/onehoon/OptiClick" target="_blank">onehoon/OptiClick ↗</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
 
     <!-- Footer -->
     <footer>
@@ -1530,7 +1345,7 @@
                 <p style="font-size: 0.8rem; margin-top: 4px;">MIT License. Verified on MSI Claw 8 AI+ (Windows 11 Home SL 24H2/25H2).</p>
             </div>
             <div>
-                <a href="#overview" style="color: var(--text-subtle);">Back to top ↑</a>
+                <a href="#" style="color: var(--text-subtle);">Back to top ↑</a>
             </div>
         </div>
     </footer>
