@@ -570,7 +570,7 @@
                 <p class="article-meta">Setup order: drivers → Optimize-Handheld → CarbonLake → S4 hibernation → OptiClick.</p>
             </div>
             <div class="callout info">
-    <strong>Stack contents:</strong> only two in-house projects (<code>CarbonLake</code> and <code>Optimize-Handheld</code>) plus one third-party tool (<code>OptiClick</code>). No patchwork of micro-utilities, heavy overlays, or legacy kernel drivers.
+    <strong>Stack contents:</strong> two projects (<code>CarbonLake</code> and <code>Optimize-Handheld</code>) and the third-party utility <code>OptiClick</code>.
 </div>
 
 <h2>1. Clean Windows 11 and base drivers</h2>
@@ -592,7 +592,7 @@
 </ol>
 
 <div class="callout warning">
-    <strong>Note on S0 and S4:</strong> the latest <code>Optimize-Handheld</code> no longer switches S0/S4 automatically. It disables Fast Startup and unhides Windows power settings while leaving sleep/hibernate timers and buttons under <code>CarbonLake</code> and user control.
+    <strong>Note on S0 and S4:</strong> <code>Optimize-Handheld</code> disables Fast Startup and unhides Windows power settings. Sleep/hibernate timers and button actions are configured in <code>CarbonLake</code> and Windows power options.
 </div>
 
 <h2>3. Install and configure CarbonLake</h2>
