@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Почему CarbonLake заменяет MSI Center M, ClawTweaks и HandheldCompanion</title>
-    <meta name="description" content="Сравнение архитектуры CarbonLake с MSI Center M, ClawTweaks и HandheldCompanion: без WinRing0, ViGEm и лишних фоновых служб.">
+    <meta name="description" content="Сравнение архитектуры CarbonLake с MSI Center M, ClawTweaks и HandheldCompanion.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -573,7 +573,7 @@
             <h2>Требования к управляющему софту на MSI Claw 8 AI+</h2>
 <ul>
     <li>Прямая работа с <code>MSI_ACPI</code>, USB HID и Intel <code>ControlLib.dll</code> / IGCL без прослоек.</li>
-    <li>Работа без уязвимых драйверов ядра (<code>WinRing0</code>) и без виртуальных геймпадов (<code>ViGEm</code> / <code>VIIPER</code>).</li>
+    <li>Работа без уязвимых драйверов ядра (<code>WinRing0</code>).</li>
     <li>Минимум фоновых процессов и отсутствие сторонних тяжёлых оверлеев.</li>
     <li>Удобное управление с геймпада прямо из <code>Xbox Game Bar</code>.</li>
 </ul>
@@ -605,11 +605,11 @@
             <td>Сложный стек сервисов</td>
         </tr>
         <tr>
-            <td>Эмуляция <code>ViGEm</code> / <code>VIIPER</code></td>
-            <td>Нет (меньше обрывов ввода)</td>
+            <td>Эмуляция <code>ViGEmBus</code></td>
+            <td>Опционально (сочетания клавиш и гироскоп)</td>
             <td>Нет</td>
-            <td>Есть (риск конфликтов)</td>
-            <td>Есть (частый источник багов)</td>
+            <td>Да</td>
+            <td>Да</td>
         </tr>
         <tr>
             <td>VRR 48..120, LFC, IGCL, Ambilight</td>
@@ -629,7 +629,7 @@
 </table>
 
 <h2>Почему стек сокращён до двух проектов и OptiClick</h2>
-<p>Раньше для тех же задач приходилось держать отдельный набор программ для VRR, подсветки, гибернации, вибрации клавиатуры и управления питанием. В <code>CarbonLake</code> вся ежедневная логика объединена в одной лёгкой службе <code>.NET 10</code> и одном виджете Game Bar, а разовая очистка системы вынесена в <code>Optimize-Handheld</code>. Из стороннего софта остаётся только <code>OptiClick</code>, так как он решает отдельную задачу установки <code>OptiScaler</code> внутрь конкретных игр.</p>
+<p>В <code>CarbonLake</code> ежедневное управление устройством собрано в одной службе <code>.NET 10</code> и виджете Game Bar, а разовая очистка Windows вынесена в <code>Optimize-Handheld</code>. Из сторонних утилит в стеке используется <code>OptiClick</code> для установки <code>OptiScaler</code> внутрь конкретных игр.</p>
         </article>
     </main>
 

@@ -606,7 +606,7 @@
 <ul>
     <li><strong>LFC (Low Framerate Compensation):</strong> toggled independently of the VRR profile via <code>D3DKMTEscape</code> inside <code>CarbonLake</code>. Below the minimum threshold, frames are doubled or tripled to maintain smooth pacing (for example, 35 FPS runs at 70 Hz).</li>
     <li><strong>Upper VRR ceiling:</strong> on a 120 Hz display, capping at <code>116</code> or <code>117 FPS</code> keeps games inside the VRR window and avoids V-Sync latency spikes at 120 Hz.</li>
-    <li><strong>Statistics overlays:</strong> active external FPS/telemetry overlays can break 60 FPS frame pacing. Use the lightweight built-in <code>CarbonLake</code> OSD instead of RTSS.</li>
+    <li><strong>Statistics overlays:</strong> active FPS/telemetry overlays (including RTSS) can affect 60 FPS frame pacing. <code>CarbonLake</code> includes a built-in OSD and supports <code>RTSS</code> as an option.</li>
 </ul>
 
 <h2>4. 16:10 resolutions (1600x1000 and 1536x960)</h2>

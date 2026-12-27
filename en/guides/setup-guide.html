@@ -568,7 +568,7 @@
         <article>
             <div class="article-header">
                 <h1>Step-by-step MSI Claw setup: from scratch to games</h1>
-                <p class="article-meta">Lean path with no extra bloat: drivers → Optimize-Handheld → CarbonLake → S4 hibernation → OptiClick.</p>
+                <p class="article-meta">Setup order: drivers → Optimize-Handheld → CarbonLake → S4 hibernation → OptiClick.</p>
             </div>
             <div class="callout info">
     <strong>Stack contents:</strong> only two in-house projects (<code>CarbonLake</code> and <code>Optimize-Handheld</code>) plus one third-party tool (<code>OptiClick</code>). No patchwork of micro-utilities, heavy overlays, or legacy kernel drivers.
@@ -579,7 +579,7 @@
     <li>Install Windows 11 Home (verified on 25H2, build 26300) and complete OOBE.</li>
     <li>Install the latest Intel chipset, audio, network, and Intel Arc graphics drivers for Lunar Lake.</li>
     <li>Update Xbox Game Bar and Gaming Services from Microsoft Store so the <code>CarbonLake</code> widget can register properly.</li>
-    <li>Keep <strong>Memory Integrity (HVCI)</strong> enabled in Windows Security: <code>CarbonLake</code> does not rely on <code>WinRing0</code> or <code>ViGEm</code>.</li>
+    <li>Keep <strong>Memory Integrity (HVCI)</strong> enabled in Windows Security: <code>CarbonLake</code> does not use <code>WinRing0</code>.</li>
 </ol>
 
 <h2>2. Windows cleanup: Optimize-Handheld</h2>
@@ -613,7 +613,7 @@
 </ul>
 
 <h2>5. Upscaling and frame generation: OptiClick (optional)</h2>
-<p>For games that ship with DLSS or FSR but lack native XeSS 2 / XeFG, use the only third-party tool in this stack: <a href="https://github.com/onehoon/OptiClick" target="_blank">OptiClick</a>. It automates installing <code>OptiScaler</code> per game. See the <a href="game-tuning.html">game tuning guide</a> for details.</p>
+<p>For games that ship with DLSS or FSR but lack native XeSS 2 / XeFG, use the third-party utility <a href="https://github.com/onehoon/OptiClick" target="_blank">OptiClick</a>. It installs <code>OptiScaler</code> per game. See the <a href="game-tuning.html">game tuning guide</a> for details.</p>
 
 <h2>6. Display calibration (optional)</h2>
 <p>The stock <code>CSW PN8007QB1-2</code> panel runs cool (~7852K). Optionally download the <a href="../../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">6500K ICC profile (PN8007QB1_2_cal.icm)</a> and apply it in Windows Color Management.</p>

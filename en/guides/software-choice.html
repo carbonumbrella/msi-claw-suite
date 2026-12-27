@@ -573,7 +573,7 @@
             <h2>Requirements for control software on MSI Claw 8 AI+</h2>
 <ul>
     <li>Direct control through <code>MSI_ACPI</code>, USB HID, and Intel <code>ControlLib.dll</code> / IGCL without middleware.</li>
-    <li>No vulnerable kernel drivers (<code>WinRing0</code>) and no virtual controller emulation (<code>ViGEm</code> / <code>VIIPER</code>).</li>
+    <li>No vulnerable kernel drivers (<code>WinRing0</code>).</li>
     <li>Minimal background footprint and no heavy external overlays.</li>
     <li>Gamepad-first controls inside <code>Xbox Game Bar</code>.</li>
 </ul>
@@ -605,11 +605,11 @@
             <td>Complex service stack</td>
         </tr>
         <tr>
-            <td><code>ViGEm</code> / <code>VIIPER</code> emulation</td>
-            <td>No (fewer input dropouts)</td>
+            <td><code>ViGEmBus</code> emulation</td>
+            <td>Optional (shortcuts and gyro)</td>
             <td>No</td>
-            <td>Yes (conflict risk)</td>
-            <td>Yes (common disconnect cause)</td>
+            <td>Yes</td>
+            <td>Yes</td>
         </tr>
         <tr>
             <td>VRR 48..120, LFC, IGCL, Ambilight</td>
@@ -629,7 +629,7 @@
 </table>
 
 <h2>Why the stack is reduced to two projects plus OptiClick</h2>
-<p>Previously, covering the same features required juggling separate tools for VRR, lighting, sleep audits, keyboard haptics, and power limits. <code>CarbonLake</code> consolidates daily hardware control into one lightweight <code>.NET 10</code> service and Game Bar widget, while one-time OS cleanup lives in <code>Optimize-Handheld</code>. The only third-party tool kept is <code>OptiClick</code>, which handles per-game <code>OptiScaler</code> installation.</p>
+<p><code>CarbonLake</code> places daily hardware control in a single <code>.NET 10</code> service and Game Bar widget, while one-time Windows cleanup lives in <code>Optimize-Handheld</code>. Among third-party utilities, <code>OptiClick</code> is used for per-game <code>OptiScaler</code> installation.</p>
         </article>
     </main>
 

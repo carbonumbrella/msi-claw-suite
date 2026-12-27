@@ -568,7 +568,7 @@
         <article>
             <div class="article-header">
                 <h1>Пошаговая настройка MSI Claw: с нуля до игр</h1>
-                <p class="article-meta">Короткий маршрут без лишнего софта: драйверы → Optimize-Handheld → CarbonLake → гибернация S4 → OptiClick.</p>
+                <p class="article-meta">Порядок установки: драйверы → Optimize-Handheld → CarbonLake → гибернация S4 → OptiClick.</p>
             </div>
             <div class="callout info">
     <strong>Состав стека:</strong> только два собственных проекта (<code>CarbonLake</code> и <code>Optimize-Handheld</code>) и одна сторонняя утилита (<code>OptiClick</code>). Никаких дополнительных микроутилит, резидентных оверлеев или обходных драйверов не требуется.
@@ -579,7 +579,7 @@
     <li>Установите Windows 11 Home (проверена ветка 25H2, сборка 26300) и завершите первичную настройку.</li>
     <li>Установите актуальные драйверы Intel chipset, аудио, сети и графики Intel Arc для Lunar Lake.</li>
     <li>Обновите Xbox Game Bar и Gaming Services через Microsoft Store: виджет <code>CarbonLake</code> работает внутри Game Bar.</li>
-    <li>«Целостность памяти» (HVCI) в Windows Security можно <strong>оставить включённой</strong>: <code>CarbonLake</code> не использует <code>WinRing0</code> или <code>ViGEm</code>.</li>
+    <li>«Целостность памяти» (HVCI) в Windows Security можно <strong>оставить включённой</strong>: <code>CarbonLake</code> не использует <code>WinRing0</code>.</li>
 </ol>
 
 <h2>2. Очистка и базовая настройка: Optimize-Handheld</h2>
@@ -613,7 +613,7 @@
 </ul>
 
 <h2>5. Игры и апскейлинг: OptiClick (опционально)</h2>
-<p>Если в игре есть DLSS или FSR, но нет нативного XeSS 2 / XeFG, используйте единственную стороннюю утилиту в стеке: <a href="https://github.com/onehoon/OptiClick" target="_blank">OptiClick</a>. Она автоматически ставит <code>OptiScaler</code> в папку игры. Подробности по выбору апскейлера и лимитов FPS приведены в <a href="game-tuning.html">гайде по настройке игр</a>.</p>
+<p>Если в игре есть DLSS или FSR, но нет нативного XeSS 2 / XeFG, используйте стороннюю утилиту <a href="https://github.com/onehoon/OptiClick" target="_blank">OptiClick</a>. Она ставит <code>OptiScaler</code> в папку игры. Подробности по выбору апскейлера и лимитов FPS приведены в <a href="game-tuning.html">гайде по настройке игр</a>.</p>
 
 <h2>6. Калибровка экрана (опционально)</h2>
 <p>Штатная матрица <code>CSW PN8007QB1-2</code> имеет холодную точку белого (~7852K). При желании скачайте <a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">профиль 6500K (PN8007QB1_2_cal.icm)</a> и примените его в «Управление цветом» Windows.</p>

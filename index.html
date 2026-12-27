@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MSI Claw Suite: CarbonLake, Optimize-Handheld и OptiClick</title>
-    <meta name="description" content="Актуальный стек для MSI Claw 8 AI+ (Lunar Lake): единый центр управления CarbonLake, скрипт очистки Windows Optimize-Handheld и сторонняя утилита OptiClick для XeSS/XeFG.">
+    <meta name="description" content="Стек для MSI Claw 8 AI+ (Lunar Lake): система управления CarbonLake, скрипт Optimize-Handheld и утилита OptiClick для XeSS/XeFG.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -1195,12 +1195,11 @@
 
     <section class="hero">
         <div class="container">
-            <span class="badge-pill">Минималистичный стек для MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)</span>
+            <span class="badge-pill">MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)</span>
             <h1>CarbonLake и Optimize-Handheld</h1>
             <p>
-                Вся настройка консоли сведена к двум собственным проектам: единой системе управления
-                <strong>CarbonLake</strong> и скрипту очистки Windows <strong>Optimize-Handheld</strong>.
-                Из стороннего софта в стеке остаётся только <strong>OptiClick</strong> для XeSS и XeFG.
+                Стек состоит из двух проектов: системы управления <strong>CarbonLake</strong> и скрипта настройки Windows <strong>Optimize-Handheld</strong>.
+                Из стороннего софта используется <strong>OptiClick</strong> для XeSS и XeFG.
             </p>
 
             <div class="hero-actions">
@@ -1219,19 +1218,19 @@
     <section id="carbonlake">
         <div class="container">
             <div class="section-header">
-                <h2>CarbonLake: единый центр управления</h2>
-                <p>Модульная система для MSI Claw 8 AI+ (A2VM / Lunar Lake): фоновая служба на <code>.NET 10</code>, нативный виджет Xbox Game Bar и встроенный безрамочный OSD без сторонних оверлеев.</p>
+                <h2>CarbonLake</h2>
+                <p>Система управления для MSI Claw 8 AI+ (A2VM / Lunar Lake): фоновая служба на <code>.NET 10</code>, виджет Xbox Game Bar, встроенный OSD и опциональная интеграция с <code>RTSS</code>.</p>
             </div>
 
             <div class="app-card">
                 <div class="app-card-header">
                     <span class="app-badge">MSI_ACPI • Intel IGCL • ControlLib.dll • Xbox Game Bar</span>
-                    <h3>Одна система вместо набора отдельных утилит</h3>
+                    <h3>Функции и архитектура</h3>
                 </div>
                 <div class="app-text">
                     <p>
                         <code>CarbonLake</code> работает напрямую через <code>MSI_ACPI</code>, USB HID, <code>ControlLib.dll</code> / IGCL и нативные API Windows.
-                        Без <code>WinRing0</code>, без драйверов эмуляции <code>ViGEm</code> / <code>VIIPER</code> и без необходимости отключать «Целостность памяти» (HVCI).
+                        Без <code>WinRing0</code> (HVCI остаётся включённой). Для режима Desktop используется <code>HidHide</code>, для пользовательских сочетаний клавиш и режима гироскопа на стик доступен опциональный мост <code>ViGEmBus</code>.
                     </p>
                     <div class="feature-grid">
                         <div class="feature-item">
@@ -1354,9 +1353,9 @@
         <div class="container">
             <div class="external-box">
                 <div class="external-text">
-                    <span class="app-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border-color: rgba(56, 189, 248, 0.3);">Единственная сторонняя утилита</span>
-                    <h3>OptiClick: автоматизация OptiScaler для XeSS и XeFG</h3>
-                    <p>Внедряет <code>OptiScaler</code> в игры с поддержкой DLSS или FSR в один клик, подключая аппаратный Intel XeSS (XMX) и нативную генерацию кадров XeFG.</p>
+                    <span class="app-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border-color: rgba(56, 189, 248, 0.3);">Сторонняя утилита</span>
+                    <h3>OptiClick: установка OptiScaler для XeSS и XeFG</h3>
+                    <p>Устанавливает <code>OptiScaler</code> в игры с поддержкой DLSS или FSR для включения Intel XeSS (XMX) и генерации кадров XeFG.</p>
                 </div>
                 <div>
                     <a href="https://github.com/onehoon/OptiClick" target="_blank" class="btn btn-secondary">Проект OptiClick на GitHub</a>
