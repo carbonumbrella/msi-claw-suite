@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GPU memory, 16 GB pagefile, BitLocker and stability on MSI Claw</title>
-    <meta name="description" content="Unified LPDDR5x memory on MSI Claw 8 AI+, static 16 GB pagefile, BitLocker overhead, and why HVCI stays enabled with CarbonLake.">
+    <meta name="description" content="Unified LPDDR5x memory on MSI Claw 8 AI+ and 8 EX AI+, static 16 GB pagefile, BitLocker overhead, and HVCI.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -567,7 +567,7 @@
         <article>
             <div class="article-header">
                 <h1>Memory tuning, 16 GB pagefile and stability</h1>
-                <p class="article-meta">Working with unified Lunar Lake memory, disabling BitLocker, and keeping Windows kernel protection enabled.</p>
+                <p class="article-meta">Working with unified Lunar Lake / Panther Lake memory, disabling BitLocker, and keeping HVCI enabled.</p>
             </div>
             <h2>1. Unified LPDDR5x memory</h2>
 <p>The Core Ultra 7 258V integrates <code>32 GB LPDDR5x-8533</code> on package (MoP). System RAM and GPU memory share the same pool, so every unnecessary Windows background process reduces available memory for games.</p>

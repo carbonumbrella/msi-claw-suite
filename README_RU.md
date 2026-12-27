@@ -6,7 +6,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://carbonumbrella.github.io/msi-claw-suite/)
 
-Сайт-руководство и база знаний для **MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)**.
+Сайт-руководство и база знаний для **MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)** и **MSI Claw 8 EX AI+ (CG3EM / Intel Panther Lake)**.
 
 Весь стек сведён к двум собственным проектам и одной сторонней утилите:
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Память GPU, pagefile 16 ГБ, BitLocker и стабильность на MSI Claw</title>
-    <meta name="description" content="Как устроена объединённая память LPDDR5x на MSI Claw 8 AI+, настройка pagefile 16 ГБ, BitLocker и почему HVCI можно оставить включённой.">
+    <meta name="description" content="Объединённая память LPDDR5x на MSI Claw 8 AI+ и 8 EX AI+, настройка pagefile 16 ГБ, BitLocker и безопасность ядра HVCI.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -567,7 +567,7 @@
         <article>
             <div class="article-header">
                 <h1>Оптимизация памяти, pagefile 16 ГБ и стабильность</h1>
-                <p class="article-meta">Работа с объединённой памятью Lunar Lake, отключение BitLocker и безопасная эксплуатация без WinRing0.</p>
+                <p class="article-meta">Работа с объединённой памятью Lunar Lake / Panther Lake, отключение BitLocker и HVCI.</p>
             </div>
             <h2>1. Объединённая память LPDDR5x</h2>
 <p>В Core Ultra 7 258V установлено <code>32 ГБ LPDDR5x-8533</code> прямо на подложке процессора (MoP). ОЗУ и видеопамять делят один физический пул, поэтому любой лишний фоновый процесс Windows напрямую отнимает память у игры и GPU.</p>
