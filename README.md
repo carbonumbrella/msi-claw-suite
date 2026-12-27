@@ -10,7 +10,7 @@ Documentation portal and focused guide hub for **MSI Claw 8 AI+ (A2VM / Intel Lu
 
 The stack is streamlined to two in-house projects and one third-party tool:
 
-- **CarbonLake** (source `0.9.0.1`, public release in preparation): `.NET 10` background service, Xbox Game Bar widget, built-in OSD, optional `RTSS` and `ViGEmBus` integration (`HidHide` for Desktop mode, TDP, fan curve >75%, charge limit, VRR 48..120 / LFC, 16:10 resolutions, Intel IGCL, Ambilight, MSI button, keyboard haptics).
+- **CarbonLake**: `.NET 10` background service, Xbox Game Bar widget, built-in OSD, optional `RTSS` and `ViGEmBus` integration (`HidHide` for Desktop mode, TDP, fan curve >75%, charge limit, VRR 48..120 / LFC, 16:10 resolutions, Intel IGCL, Ambilight, MSI button, keyboard haptics).
 - **Optimize-Handheld**: safe Windows 10/11 cleanup and baseline tuning script (16 GB static pagefile, GPU Maintain Aspect Ratio, BitLocker disable, Check savings, optional WindowsWorkload / DSA / audio). Does not switch S0/S4 automatically.
 - **OptiClick** (third-party utility): `OptiScaler` installation for Intel `XeSS` and `XeFG`.
 
