@@ -529,6 +529,73 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* Прокручиваемые таблицы */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 18px 0 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-card);
+        }
+        .table-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-radius: 0 0 10px 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #2e384d;
+            border-radius: 4px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: #3f4c68;
+        }
+        .table-scroll table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+        .table-scroll th,
+        .table-scroll td {
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .table-scroll th {
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .table-scroll tr:last-child td {
+            border-bottom: none;
+        }
+        .table-scroll tbody tr:hover {
+            background: rgba(56, 189, 248, 0.04);
+        }
+        .table-scroll td:first-child {
+            color: var(--text-main);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .table-scroll-hint {
+            display: none;
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+            margin: -16px 0 20px;
+        }
+        @media (max-width: 768px) {
+            .table-scroll-hint {
+                display: block;
+            }
+        }
     </style>
 </head>
 <body>
@@ -575,6 +642,7 @@
 
 <h2>2. Активные профили VRR в CarbonLake</h2>
 <p>В штатной конфигурации драйвер Intel ограничивает нижний порог VRR значением <code>60 Гц</code> (профиль <code>COMPATIBLE</code>). Модуль <code>DisplayGraphicsEngine</code> внутри <code>CarbonLake</code> переключает профили напрямую через <code>ControlLib.dll</code>:</p>
+<div class="table-scroll">
 <table>
     <thead>
         <tr>
@@ -601,6 +669,8 @@
         </tr>
     </tbody>
 </table>
+</div>
+<p class="table-scroll-hint">← Прокрутите таблицу вбок →</p>
 
 <h2>3. LFC и потолок 116 FPS</h2>
 <ul>
@@ -611,6 +681,7 @@
 
 <h2>4. Разрешения 16:10 (1600x1000 и 1536x960)</h2>
 <p>На вкладке <strong>Экран</strong> в <code>CarbonLake</code> доступны три согласованных режима 16:10 без чёрных полос и искажения пропорций:</p>
+<div class="table-scroll">
 <table>
     <thead>
         <tr>
@@ -641,6 +712,8 @@
         </tr>
     </tbody>
 </table>
+</div>
+<p class="table-scroll-hint">← Прокрутите таблицу вбок →</p>
 <p>В скрипте <code>Optimize-Handheld</code> для корректной работы пониженных разрешений выставляется масштабирование GPU <code>Maintain Aspect Ratio</code>.</p>
 
 <h2>5. Цветовой профиль 6500K (опционально)</h2>

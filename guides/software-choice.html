@@ -529,6 +529,73 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* Прокручиваемые таблицы */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 18px 0 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-card);
+        }
+        .table-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-radius: 0 0 10px 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #2e384d;
+            border-radius: 4px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: #3f4c68;
+        }
+        .table-scroll table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+        .table-scroll th,
+        .table-scroll td {
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .table-scroll th {
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .table-scroll tr:last-child td {
+            border-bottom: none;
+        }
+        .table-scroll tbody tr:hover {
+            background: rgba(56, 189, 248, 0.04);
+        }
+        .table-scroll td:first-child {
+            color: var(--text-main);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .table-scroll-hint {
+            display: none;
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+            margin: -16px 0 20px;
+        }
+        @media (max-width: 768px) {
+            .table-scroll-hint {
+                display: block;
+            }
+        }
     </style>
 </head>
 <body>
@@ -579,6 +646,7 @@
 </ul>
 
 <h2>Сравнение подходов</h2>
+<div class="table-scroll">
 <table>
     <thead>
         <tr>
@@ -627,6 +695,8 @@
         </tr>
     </tbody>
 </table>
+</div>
+<p class="table-scroll-hint">← Прокрутите таблицу вбок →</p>
 
 <h2>Почему стек сокращён до двух проектов и OptiClick</h2>
 <p>В <code>CarbonLake</code> ежедневное управление устройством собрано в одной службе <code>.NET 10</code> и виджете Game Bar, а разовая очистка Windows вынесена в <code>Optimize-Handheld</code>. Из сторонних утилит в стеке используется <code>OptiClick</code> для установки <code>OptiScaler</code> внутрь конкретных игр.</p>
