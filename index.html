@@ -1188,10 +1188,10 @@
                 <span>GitHub <span class="gh-handle">@carbonumbrella</span></span>
             </a>
             <ul class="nav-links">
+                <li><a href="#guides">Мануалы</a></li>
                 <li><a href="#carbonlake">CarbonLake</a></li>
                 <li><a href="#optimize">Optimize-Handheld</a></li>
                 <li><a href="#opticlick">OptiClick</a></li>
-                <li><a href="#guides">Мануалы</a></li>
                 <li><a href="#calibration">Калибровка</a></li>
             </ul>
         </div>
@@ -1211,6 +1211,62 @@
                 <a href="#carbonlake" class="btn btn-secondary">CarbonLake</a>
                 <a href="#optimize" class="btn btn-secondary">Optimize-Handheld</a>
                 <a href="#guides" class="btn btn-secondary">Мануалы</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="guides">
+        <div class="container">
+            <div class="section-header">
+                <h2>База знаний и мануалы</h2>
+                <p>Пять практических руководств по стеку CarbonLake, Optimize-Handheld и OptiClick.</p>
+            </div>
+
+            <div class="guides-grid">
+                <a href="guides/setup-guide.html" class="portal-guide-card" style="border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-card) 100%);">
+                    <div>
+                        <span class="card-badge badge-power">Установка с нуля</span>
+                        <h3>Пошаговая установка: от чистой Windows 11 до игр</h3>
+                        <p>Драйверы, запуск Optimize-Handheld, настройка CarbonLake, гибернация S4 и подключение OptiClick.</p>
+                    </div>
+                    <span class="read-link" style="color: var(--accent-green);">Читать гайд →</span>
+                </a>
+
+                <a href="guides/vrr-display.html" class="portal-guide-card">
+                    <div>
+                        <span class="card-badge badge-vrr">Дисплей и VRR</span>
+                        <h3>Экран, VRR (48..120 Гц) и LFC</h3>
+                        <p>Управление профилями VRR и LFC через CarbonLake, отсечка 116 FPS и калибровка 6500K.</p>
+                    </div>
+                    <span class="read-link">Читать руководство →</span>
+                </a>
+
+                <a href="guides/power-and-sleep.html" class="portal-guide-card">
+                    <div>
+                        <span class="card-badge badge-power">Питание и сон</span>
+                        <h3>Гибернация S4, TDP (PL1/PL2) и кривая кулеров</h3>
+                        <p>Почему драйвер Intel плохо держит игры во сне S0, как перейти на гибернацию, настройка PL1/PL2 и снятие лимита 75%.</p>
+                    </div>
+                    <span class="read-link">Читать руководство →</span>
+                </a>
+
+                <a href="guides/memory-and-stability.html" class="portal-guide-card">
+                    <div>
+                        <span class="card-badge badge-memory">Память и стабильность</span>
+                        <h3>Память GPU, pagefile 16 ГБ, BitLocker и BIOS</h3>
+                        <p>Архитектура LPDDR5x, Shared GPU Memory, фиксированный pagefile, HVCI и EC Reset.</p>
+                    </div>
+                    <span class="read-link">Читать руководство →</span>
+                </a>
+
+                <a href="guides/game-tuning.html" class="portal-guide-card" style="border-color: rgba(0, 210, 255, 0.35); background: linear-gradient(180deg, rgba(0, 210, 255, 0.06) 0%, var(--bg-card) 100%);">
+                    <div>
+                        <span class="card-badge" style="background: rgba(0, 210, 255, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 210, 255, 0.3);">Игровая настройка</span>
+                        <h3>Настройка игр: XeSS, OptiClick, Low Latency и FPS</h3>
+                        <p>Выбор апскейлера, нативная генерация XeFG, лимиты кадров под VRR и Endurance Gaming.</p>
+                    </div>
+                    <span class="read-link" style="color: var(--accent-cyan);">Читать руководство →</span>
+                </a>
             </div>
         </div>
     </section>
@@ -1364,62 +1420,6 @@
                 <div>
                     <a href="https://github.com/onehoon/OptiClick" target="_blank" class="btn btn-secondary">Проект OptiClick на GitHub</a>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="guides">
-        <div class="container">
-            <div class="section-header">
-                <h2>База знаний и мануалы</h2>
-                <p>Пять практических руководств по стеку CarbonLake, Optimize-Handheld и OptiClick.</p>
-            </div>
-
-            <div class="guides-grid">
-                <a href="guides/setup-guide.html" class="portal-guide-card" style="border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-card) 100%);">
-                    <div>
-                        <span class="card-badge badge-power">Установка с нуля</span>
-                        <h3>Пошаговая установка: от чистой Windows 11 до игр</h3>
-                        <p>Драйверы, запуск Optimize-Handheld, настройка CarbonLake, гибернация S4 и подключение OptiClick.</p>
-                    </div>
-                    <span class="read-link" style="color: var(--accent-green);">Читать гайд →</span>
-                </a>
-
-                <a href="guides/vrr-display.html" class="portal-guide-card">
-                    <div>
-                        <span class="card-badge badge-vrr">Дисплей и VRR</span>
-                        <h3>Экран, VRR (48..120 Гц) и LFC</h3>
-                        <p>Управление профилями VRR и LFC через CarbonLake, отсечка 116 FPS и калибровка 6500K.</p>
-                    </div>
-                    <span class="read-link">Читать руководство →</span>
-                </a>
-
-                <a href="guides/power-and-sleep.html" class="portal-guide-card">
-                    <div>
-                        <span class="card-badge badge-power">Питание и сон</span>
-                        <h3>Гибернация S4, TDP (PL1/PL2) и кривая кулеров</h3>
-                        <p>Почему драйвер Intel плохо держит игры во сне S0, как перейти на гибернацию, настройка PL1/PL2 и снятие лимита 75%.</p>
-                    </div>
-                    <span class="read-link">Читать руководство →</span>
-                </a>
-
-                <a href="guides/memory-and-stability.html" class="portal-guide-card">
-                    <div>
-                        <span class="card-badge badge-memory">Память и стабильность</span>
-                        <h3>Память GPU, pagefile 16 ГБ, BitLocker и BIOS</h3>
-                        <p>Архитектура LPDDR5x, Shared GPU Memory, фиксированный pagefile, HVCI и EC Reset.</p>
-                    </div>
-                    <span class="read-link">Читать руководство →</span>
-                </a>
-
-                <a href="guides/game-tuning.html" class="portal-guide-card" style="border-color: rgba(0, 210, 255, 0.35); background: linear-gradient(180deg, rgba(0, 210, 255, 0.06) 0%, var(--bg-card) 100%);">
-                    <div>
-                        <span class="card-badge" style="background: rgba(0, 210, 255, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 210, 255, 0.3);">Игровая настройка</span>
-                        <h3>Настройка игр: XeSS, OptiClick, Low Latency и FPS</h3>
-                        <p>Выбор апскейлера, нативная генерация XeFG, лимиты кадров под VRR и Endurance Gaming.</p>
-                    </div>
-                    <span class="read-link" style="color: var(--accent-cyan);">Читать руководство →</span>
-                </a>
             </div>
         </div>
     </section>
