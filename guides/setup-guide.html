@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Пошаговая установка стека на MSI Claw: с чистой Windows 11 до игр</title>
-    <meta name="description" content="Пошаговая инструкция по настройке MSI Claw: чистая Windows 11, базовые драйверы, MSI Center M, снятие лимита кулеров 75%, ClawTweaks, оптимизация системы и разрешения 16:10.">
+    <title>Пошаговая установка стека на MSI Claw 8 AI+: от Windows 11 до игр</title>
+    <meta name="description" content="Чистая установка и настройка MSI Claw 8 AI+ под стек CarbonLake, Optimize-Handheld и OptiClick с рекомендацией гибернации S4.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -532,14 +532,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Навигация -->
     <header class="site-header">
-                <div class="container nav-container">
+        <div class="container nav-container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo">
                     <span>MSI Claw Suite</span>
-                    <span class="logo-badge">Guide</span>
+                    <span class="logo-badge">Hub</span>
                 </a>
                 <div class="lang-switch">
                     <span class="lang-btn active">RU</span>
@@ -548,231 +546,94 @@
                 </div>
             </div>
             <ul class="nav-links">
-                <li><a href="../index.html#guides">Все статьи</a></li>
-                <li><a href="../index.html#resolutions">Разрешения 16:10</a></li>
-                <li><a href="../index.html#optimize">Очистка ОС</a></li>
-                <li><a href="../index.html#downloads">Загрузки</a></li>
+                <li><a href="setup-guide.html">Установка</a></li>
+                <li><a href="vrr-display.html">VRR</a></li>
+                <li><a href="power-and-sleep.html">Питание</a></li>
+                <li><a href="memory-and-stability.html">Память</a></li>
+                <li><a href="software-choice.html">Софт</a></li>
+                <li><a href="game-tuning.html">Игры</a></li>
             </ul>
-            <a href="../index.html" class="btn-back" aria-label="Назад">
-                <svg class="btn-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span class="btn-back-desktop">На главную</span>
-                <span class="btn-back-mobile">Назад</span>
+            <a href="../index.html" class="btn-back">
+                <span class="btn-back-desktop">← На главную</span>
+                <span class="btn-back-mobile">←</span>
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Хлебные крошки -->
         <div class="breadcrumbs">
-            <a href="../index.html">Главная</a>
-            <span>/</span>
-            <a href="../index.html#guides">База знаний</a>
-            <span>/</span>
-            Пошаговая установка стека
+            <a href="../index.html">Главная</a> / <span>Пошаговая установка</span>
         </div>
 
-        <!-- Заголовок статьи -->
-        <div class="guide-header">
-            <span class="guide-badge">Инструкция по развертыванию</span>
-            <h1>Пошаговая настройка MSI Claw: с нуля до игр</h1>
-            <p class="lead">
-                Порядок развертывания: Windows 11, драйверы и прошивки, ClawTweaks, снятие лимита кулеров 75%, Optimize-Handheld и разрешения 16:10.
-            </p>
-            <div class="guide-meta">
-                <div class="guide-meta-item">
-                    <span>Устройства:</span>
-                    <strong style="color: var(--text-main);">MSI Claw 8 AI+, Claw 7 AI+, Claw A1M</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Память:</span>
-                    <strong style="color: var(--text-main);">32 ГБ LPDDR5x</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Время выполнения:</span>
-                    <strong style="color: var(--text-main);">15-20 минут</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- Развилка сценариев -->
-        <div class="info-box" style="margin-bottom: 24px; border-left-color: var(--accent-cyan);">
-            <strong style="color: var(--accent-cyan); font-size: 1rem; display: block; margin-bottom: 6px;">Выбор точки старта:</strong>
-            <ul style="margin-left: 20px; color: var(--text-muted); font-size: 0.95rem;">
-                <li style="margin-bottom: 4px;"><strong style="color: var(--text-main);">Заводская Windows (консоль из магазина):</strong> пропустите шаги 1 и 2, начните с <a href="#step-3">Шага 3</a>.</li>
-                <li><strong style="color: var(--text-main);">Чистый SSD:</strong> выполняйте все шаги по порядку с <a href="#step-1">Шага 1</a>.</li>
-            </ul>
-        </div>
-
-        <!-- Статья -->
         <article>
-            <section id="step-1">
-                <h2><span class="step-num">1</span> Чистая установка Windows 11 Home</h2>
-                <div class="info-box" style="margin-bottom: 12px;">
-                    <strong>Если Windows установлена с завода:</strong> перейдите к <a href="#step-3">Шагу 3</a>.
-                </div>
-                <p>
-                    Установите Windows 11 Home: ключ лицензии MSDM вшит в плату и активируется сам. Если на этапе OOBE не определился Wi-Fi, нажмите <code>Shift + F10</code>, введите <code>oobe\bypassnro</code> → Enter, и после перезагрузки выберите локальный вход («У меня нет интернета»).
-                </p>
-            </section>
+            <div class="article-header">
+                <h1>Пошаговая настройка MSI Claw: с нуля до игр</h1>
+                <p class="article-meta">Короткий маршрут без лишнего софта: драйверы → Optimize-Handheld → CarbonLake → гибернация S4 → OptiClick.</p>
+            </div>
+            <div class="callout info">
+    <strong>Состав стека:</strong> только два собственных проекта (<code>CarbonLake</code> и <code>Optimize-Handheld</code>) и одна сторонняя утилита (<code>OptiClick</code>). Никаких дополнительных микроутилит, резидентных оверлеев или обходных драйверов не требуется.
+</div>
 
-            <section id="step-2">
-                <h2><span class="step-num">2</span> Базовые драйверы и MSI Center M</h2>
-                <div class="info-box" style="margin-bottom: 12px;">
-                    <strong>При заводской системе:</strong> проверьте обновления прошивок в MSI Center M и перейдите к <a href="#step-3">Шагу 3</a>.
-                </div>
-                <p>
-                    Скачайте с сайта MSI пакет <strong>MSI Center M</strong> и драйверы чипсета, Wi-Fi, Bluetooth и звука. Через встроенный раздел обновлений MSI Center M обновите <strong>BIOS</strong> и микрокод <strong>EC</strong> (нужен для работы задних лепестков M1/M2 и кулеров).
-                </p>
-            </section>
+<h2>1. Чистая Windows 11 и базовые драйверы</h2>
+<ol>
+    <li>Установите Windows 11 Home (проверена ветка 25H2, сборка 26300) и завершите первичную настройку.</li>
+    <li>Установите актуальные драйверы Intel chipset, аудио, сети и графики Intel Arc для Lunar Lake.</li>
+    <li>Обновите Xbox Game Bar и Gaming Services через Microsoft Store: виджет <code>CarbonLake</code> работает внутри Game Bar.</li>
+    <li>«Целостность памяти» (HVCI) в Windows Security можно <strong>оставить включённой</strong>: <code>CarbonLake</code> не использует <code>WinRing0</code> или <code>ViGEm</code>.</li>
+</ol>
 
-            <section id="step-3">
-                <h2><span class="step-num">3</span> Центр обновлений Windows и компоненты Xbox</h2>
-                <ol>
-                    <li>В «Параметры» → «Центр обновления Windows» установите все доступные обновления до конца.</li>
-                    <li>В <strong>Microsoft Store</strong> («Библиотека» → «Проверить обновления») обновите <strong>Xbox Game Bar</strong>, <strong>Gaming Services</strong> и приложение <strong>Xbox</strong>.</li>
-                    <li>Перезагрузите консоль.</li>
-                </ol>
-            </section>
+<h2>2. Очистка и базовая настройка: Optimize-Handheld</h2>
+<ol>
+    <li>Скачайте последний <a href="https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip" target="_blank">HandheldTune.zip</a> и распакуйте в любую папку.</li>
+    <li>Запустите <code>Optimize-Handheld.cmd</code> и сначала выполните пункт <code>1. Audit</code>, чтобы увидеть, что будет изменено.</li>
+    <li>Примените <code>2. Apply Standard</code> (безопасный уровень): удаление лишних приложений и Copilot, отключение <code>DiagTrack</code>, фиксированный <code>pagefile</code> 16 ГБ, GPU-масштабирование <code>Maintain Aspect Ratio</code>, экранная клавиатура на экране входа и отключение быстрого запуска.</li>
+    <li>При желании запустите <code>3. Apply Full</code> и ответьте на запросы по опциональным категориям (<code>VendorDSA</code>, <code>VendorAudio</code>, <code>WindowsWorkload</code>).</li>
+    <li>Запустите <code>6. Disable BitLocker</code>, чтобы убрать фоновую нагрузку шифрования на SSD и CPU при загрузке игровых ассетов.</li>
+    <li>Перезагрузите консоль. Через несколько минут можно запустить <code>5. Check savings</code> (без прав администратора) для проверки реальной экономии RAM и диска.</li>
+</ol>
 
-            <section id="step-4">
-                <h2><span class="step-num">4</span> Установка виджета ClawTweaks</h2>
-                <p>
-                    Установите <a href="https://github.com/enterTheVoidCode/ClawTweaks" target="_blank">enterTheVoidCode/ClawTweaks</a>: виджет открывается поверх игр в Xbox Game Bar по нажатию <strong>правой кнопки Claw</strong> (под кнопкой Menu/Start). При ошибке доступа к регистрам отключите «Целостность памяти» (HVCI) в «Безопасность Windows» → «Безопасность устройства» и перезагрузите консоль.
-                </p>
-            </section>
+<div class="callout warning">
+    <strong>Важно про S0 и S4:</strong> актуальная версия <code>Optimize-Handheld</code> больше не переключает режим сна S0/S4 автоматически. Она отключает Fast Startup и раскрывает скрытые параметры питания, оставляя управление таймерами и кнопками на стороне пользователя и <code>CarbonLake</code>.
+</div>
 
-            <section id="step-5">
-                <h2><span class="step-num">5</span> Видеодрайвер Intel Arc</h2>
-                <p>Установите актуальный WHQL-драйвер Intel Arc через MSI Center M, панель Intel или ClawTweaks.</p>
-                <div class="note-box" style="border-left-color: var(--accent-blue); background: rgba(56, 189, 248, 0.05); margin: 14px 0;">
-                    <div style="font-weight: 700; color: var(--accent-blue); margin-bottom: 6px;">Параметры в Intel Graphics Software:</div>
-                    <ul style="margin-left: 20px; color: var(--text-muted);">
-                        <li><strong>Shared GPU Memory Override:</strong> оставьте заводские ~57% (50% = 16 ГБ на модели 32 ГБ).</li>
-                        <li><strong>Low Latency Mode:</strong> <code>On</code> для игры и батареи; <code>On + Boost</code> (фиксация 1950 МГц) от сети и с генерацией кадров.</li>
-                        <li><strong>Endurance Gaming:</strong> работает только от батареи (лимиты 60/40/30 FPS); от сети неактивен.</li>
-                        <li><strong>Масштабирование:</strong> <code>GPU Scaling</code> + <code>Preserve Aspect Ratio</code> для 16:10.</li>
-                    </ul>
-                </div>
-                <div class="warning-box">
-                    <strong>Важно:</strong> устанавливайте видеодрайвер строго ДО применения кастомных разрешений 16:10, иначе установщик затрет правки реестра.
-                </div>
-            </section>
+<h2>3. Установка и настройка CarbonLake</h2>
+<ol>
+    <li>Установите службу <code>CarbonLake.Service</code> и пакет виджета <code>CarbonLake.Widget</code> (Xbox Game Bar). После регистрации виджет открывается автоматически при первом вызове Game Bar.</li>
+    <li>Откройте вкладку <strong>Главная</strong>: задайте рабочий TDP (<code>PL1</code>, <code>PL2 = PL1 + 1W</code>) и <code>CPU Boost</code> под текущий сценарий.</li>
+    <li>На вкладке <strong>Экран</strong> выберите профиль VRR <code>48..120 Гц</code> (при необходимости включите LFC), нужное разрешение (<code>1920x1200</code>, <code>1600x1000</code> или <code>1536x960</code>), автоповорот и <code>Ambilight</code>.</li>
+    <li>На вкладке <strong>Охлаждение</strong> настройте общую 6-точечную кривую вентиляторов (при необходимости снимите заводской порог 75%) и включите удержание кривой после пробуждения.</li>
+    <li>На вкладке <strong>Ещё</strong> задайте лимит заряда батареи (<code>60%</code>, <code>80%</code> или <code>100%</code>).</li>
+</ol>
 
-            <section id="step-6">
-                <h2><span class="step-num">6</span> Снятие ограничения кулеров 75%</h2>
-                <p>
-                    Штатный профиль ограничивает вентиляторы на 75% (шкала 0/50/60/70/80/88°C; разбор в <a href="power-and-sleep.html#fan-curves">Питание и охлаждение</a>).
-                </p>
-                <ol>
-                    <li>Откройте вкладку вентиляторов в виджете ClawTweaks (правая кнопка Claw).</li>
-                    <li>Внизу включите тумблер <strong>Extended range &gt;75</strong>.</li>
-                    <li>Поднимите точки 80°C и 88°C со стоковых 67% и 75% до <strong>85%</strong> и <strong>120%</strong>.</li>
-                    <li>Нажмите <strong>Apply Fan Curve</strong> для записи кривой в контроллер EC.</li>
-                </ol>
-            </section>
+<h2>4. Рекомендация по сну: используйте гибернацию (S4)</h2>
+<p>Графический драйвер Intel нестабильно удерживает состояние запущенных игр в обычном сне <code>S0 Modern Standby</code>: возможны вылеты, сброс частоты, зависания или расход батареи в чехле. Для паузы между игровыми сессиями используйте <strong>гибернацию (S4)</strong>:</p>
+<ul>
+    <li>Назначьте кнопку питания на действие <strong>Гибернация</strong> в параметрах электропитания Windows (скрытые параметры уже раскрыты скриптом <code>Optimize-Handheld</code>).</li>
+    <li>Для ручного ухода в гибернацию используйте отдельную кнопку <code>Гибернация</code> на вкладке <strong>Ещё</strong> в виджете <code>CarbonLake</code>.</li>
+</ul>
 
-            <section id="step-7">
-                <h2><span class="step-num">7</span> Оптимизация Windows: Optimize-Handheld</h2>
-                <p>
-                    Скачайте <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">carbonumbrella/optimize-handheld</a> и запустите <code>Optimize-Handheld.ps1</code> от имени администратора:
-                </p>
-                <ol>
-                    <li>Профиль <strong>Standard</strong>: удаление Recall и Copilot, отключение телеметрии DiagTrack.</li>
-                    <li>Перевод S0 Modern Standby в гибернацию S4 (таймаут сна 0 мин, автогибернация 10 мин от батареи / 60 мин от сети, кнопки на гибернацию, отключение wake timers).</li>
-                    <li>Фиксация pagefile на <strong>16384 МБ (16 ГБ)</strong> против вылетов <code>DXGI_ERROR_DEVICE_REMOVED</code>.</li>
-                    <li>Включение GPU Scaling (Maintain Aspect Ratio) и сенсорной клавиатуры на экране входа (ARSO).</li>
-                    <li>Пункт 6 меню: отключение BitLocker (снимает фоновую нагрузку на SSD и ЦП). Перезагрузите консоль.</li>
-                </ol>
-            </section>
+<h2>5. Игры и апскейлинг: OptiClick (опционально)</h2>
+<p>Если в игре есть DLSS или FSR, но нет нативного XeSS 2 / XeFG, используйте единственную стороннюю утилиту в стеке: <a href="https://github.com/onehoon/OptiClick" target="_blank">OptiClick</a>. Она автоматически ставит <code>OptiScaler</code> в папку игры. Подробности по выбору апскейлера и лимитов FPS приведены в <a href="game-tuning.html">гайде по настройке игр</a>.</p>
 
-            <section id="step-8">
-                <h2><span class="step-num">8</span> Разрешения 16:10 (Handheld Resolution Pack)</h2>
-                <p>
-                    Добавляет режимы 1536x960 (1.25x) и 1600x1000 (1.20x) (подробно в <a href="game-tuning.html#render-resolutions">Настройка игр</a>):
-                </p>
-                <ol>
-                    <li>Скачайте пакет из раздела <a href="../index.html#downloads">Загрузки</a> или <a href="https://github.com/carbonumbrella/handheld-resolution-pack" target="_blank">GitHub</a>, распакуйте и запустите <code>1_Universal_Auto\Run_As_Admin.cmd</code>.</li>
-                    <li>Скрипт считает текущий EDID матрицы, добавит 1600x1000 и 1536x960, автоматически перезапустит видеодрайвер и пропатчит виджет ClawTweaks (ручной перезапуск через <code>Win + Ctrl + Shift + B</code> нужен только при сбое отображения).</li>
-                    <li>После этого режимы появятся в Windows, играх и меню ClawTweaks.</li>
-                </ol>
-            </section>
-
-            <section id="step-9">
-                <h2><span class="step-num">9</span> Цветовой профиль 6500K (опционально)</h2>
-                <p>
-                    С завода экран откалиброван в холодные ~7852K (<a href="https://www.notebookcheck.net/MSI-Claw-8-AI-review-The-best-gaming-handheld-thanks-to-Intel-Lunar-Lake.974004.0.html" target="_blank">Notebookcheck</a>). Для стандарта sRGB 6500K:
-                </p>
-                <ol>
-                    <li>Скачайте <a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm" style="font-weight: 600;">PN8007QB1_2_cal.icm (26 КБ)</a>.</li>
-                    <li>Откройте <code>Win + R</code> → <code>colorcpl.exe</code>, выберите встроенный экран → «Добавить» → «Сделать профилем по умолчанию».</li>
-                </ol>
-            </section>
-
-            <section id="step-10">
-                <h2><span class="step-num">10</span> Дополнительные утилиты (по желанию)</h2>
-                <ul>
-                    <li><strong><a href="../index.html#apps">ArcSyncSwitch</a>:</strong> переводит VRR с 60..120 Гц в нативный профиль <code>EXCELLENT</code> 48..120 Гц через ControlLib.dll (<a href="vrr-display.html#lfc-boundary">подробнее в VRR-гайде</a>).</li>
-                    <li><strong><a href="https://github.com/onehoon/OptiClick" target="_blank">OptiClick</a>:</strong> замена DLSS/FSR на OptiScaler в один клик для XeSS и XeFG (<a href="game-tuning.html#native-frame-gen">подробнее</a>).</li>
-                    <li><strong><a href="https://github.com/carbonumbrella/sayso" target="_blank">SaySo</a>:</strong> голосовой ввод (RU/EN) на Intel NPU по лепестку M1/M2.</li>
-                    <li><strong><a href="https://github.com/carbonumbrella/claw-ambilight" target="_blank">ClawAmbilight</a>:</strong> экранная подсветка стиков и кнопок (~1.5% нагрузки ЦП).</li>
-                    <li><strong><a href="https://github.com/carbonumbrella/kbdhaptic" target="_blank">kbdhaptic</a>:</strong> виброотклик экранной клавиатуры и автоповорот.</li>
-                </ul>
-
-                <div class="info-box" style="margin-top: 14px;">
-                    <strong>Внешние видеокарты (eGPU Thunderbolt 4):</strong> при подключении eGPU по Type-C не удаляйте драйвер Intel Arc через DDU; Windows 11 сама распределяет нагрузку между iGPU и eGPU.
-                </div>
-
-                <div class="note-box" style="border-left-color: var(--accent-red); background: rgba(239, 68, 68, 0.06); margin-top: 18px;">
-                    <div style="font-weight: 700; color: var(--accent-red); margin-bottom: 6px;">Аварийная памятка: EC Reset и BIOS</div>
-                    <ul style="margin-left: 20px; color: var(--text-muted);">
-                        <li><strong>EC Reset при зависании:</strong> удерживайте кнопку питания 20-30 секунд до погасания индикаторов; консоль включится только после подключения штатного БП Type-C.</li>
-                        <li><strong>Вход в BIOS без клавиатуры:</strong> на выключенной консоли зажмите <code>RB + RT</code> и нажмите питание (работает при отключенном Fast Boot в BIOS).</li>
-                    </ul>
-                </div>
-            </section>
+<h2>6. Калибровка экрана (опционально)</h2>
+<p>Штатная матрица <code>CSW PN8007QB1-2</code> имеет холодную точку белого (~7852K). При желании скачайте <a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">профиль 6500K (PN8007QB1_2_cal.icm)</a> и примените его в «Управление цветом» Windows.</p>
         </article>
-
-        <!-- Навигация по другим статьям -->
-        <div class="guide-nav-grid">
-            <a href="game-tuning.html" class="guide-nav-card" style="border-color: rgba(0, 210, 255, 0.35);">
-                <div>
-                    <div class="guide-nav-label" style="color: var(--accent-cyan);">Игровая оптимизация</div>
-                    <div class="guide-nav-title">Настройка игр, апскейлинг и максимальный FPS →</div>
-                </div>
-            </a>
-            <a href="power-and-sleep.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Руководство по питанию</div>
-                    <div class="guide-nav-title">Питание, спящий режим S4 и настройка TDP (PL1/PL2) →</div>
-                </div>
-            </a>
-        </div>
     </main>
 
-    <!-- Подвал -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <p>MSI Claw Suite • Пошаговое руководство • Автор: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">Лицензия MIT. Проверено на аппаратной платформе MSI Claw 8 AI+.</p>
-            </div>
-            <div>
-                <a href="../index.html" style="color: var(--text-subtle);">На главную страницу</a>
-            </div>
+            <div>MSI Claw Suite • Стек: CarbonLake, Optimize-Handheld, OptiClick</div>
+            <div><a href="../index.html">← Вернуться на главную</a></div>
         </div>
     </footer>
-
 
     <script>
         document.querySelectorAll('.lang-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var lang = this.getAttribute('data-lang');
-                if (lang) {
-                    localStorage.setItem('site_lang', lang);
-                }
+                if (lang) localStorage.setItem('site_lang', lang);
             });
         });
     </script>
-
 </body>
 </html>

@@ -6,21 +6,21 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://carbonumbrella.github.io/msi-claw-suite/)
 
-Сайт-руководство и центральный хаб оптимизаций и открытых утилит для портативных игровых консолей MSI Claw (Claw 8 AI+, Claw 7 AI+, Claw A1M).
+Сайт-руководство и база знаний для **MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)**.
 
-- **Разрешения 16:10:** промежуточные разрешения 1600x1000 (1.20x) и 1536x960 (1.25x / 80%) для работы темпоральных апскейлеров (XeSS, FSR, TAAU) с сохранением VRR 48-120 Гц.
-- **Очистка Windows 11:** освобождение оперативной памяти под видеочип (снижение потребления памяти Windows с > 5.7 ГБ до 3.5 ГБ), удаление 28 пакетов локального ИИ, перевод сна в гибернацию S4.
-- **Утилиты:** SaySo (локальный Whisper на Intel NPU), ClawAmbilight (экранный Ambilight стиков без нагрузки на CPU), kbdhaptic (виброотклик клавиатуры и починка автоповорота экрана).
+Весь стек сведён к двум собственным проектам и одной сторонней утилите:
+
+- **CarbonLake** (исходники `0.9.0.1`, публичный релиз готовится): модульная служба `.NET 10`, нативный виджет Xbox Game Bar и встроенный безрамочный OSD (TDP, кривая кулеров >75%, лимит заряда, VRR 48..120 / LFC, разрешения 16:10, Intel IGCL, Ambilight, кнопка MSI, виброотклик клавиатуры).
+- **Optimize-Handheld**: скрипт безопасной очистки и базовой настройки Windows 10/11 (фиксированный pagefile 16 ГБ, GPU Maintain Aspect Ratio, отключение BitLocker, Check savings, опциональные WindowsWorkload / DSA / аудиоэффекты). Режим сна S0/S4 больше не переключает автоматически.
+- **OptiClick** (единственная сторонняя утилита): автоматическая установка `OptiScaler` для нативного Intel `XeSS` и генерации кадров `XeFG`.
+
+> **Рекомендация по сну:** используйте **гибернацию (S4)** вместо `S0 Modern Standby`, так как графический драйвер Intel нестабильно держит запущенные игры во сне.
 
 ## Ссылки
 
 - Сайт проекта: [https://carbonumbrella.github.io/msi-claw-suite/](https://carbonumbrella.github.io/msi-claw-suite/)
-- [MSI Claw Resolution Pack](https://github.com/carbonumbrella/handheld-resolution-pack)
-- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld)
-- [SaySo](https://github.com/carbonumbrella/sayso)
-- [ClawAmbilight](https://github.com/carbonumbrella/claw-ambilight)
-- [kbdhaptic](https://github.com/carbonumbrella/kbdhaptic)
-- Сторонняя интеграция: [ClawTweaks](https://github.com/enterTheVoidCode/ClawTweaks)
+- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld) ([HandheldTune.zip](https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip))
+- Сторонняя утилита: [OptiClick](https://github.com/onehoon/OptiClick)
 
 ## Лицензия
 

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Display and Variable Refresh Rate (VRR) on MSI Claw</title>
-    <meta name="description" content="Technical analysis of the MSI Claw CSW PN8007QB1-2 display, DisplayID 2.0 descriptor, 48-120 Hz vs 60-120 Hz ranges, LFC framerate doubling physics, and sRGB calibration.">
+    <title>Display, VRR (48..120 Hz), LFC and 16:10 modes on MSI Claw</title>
+    <meta name="description" content="Configure 48..120 Hz VRR, LFC, 1600x1000 and 1536x960 modes, and optional 6500K calibration with CarbonLake.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -58,6 +58,7 @@
             padding: 0 20px;
         }
 
+        /* Навигация */
         .site-header {
             position: sticky;
             top: 0;
@@ -73,12 +74,6 @@
             align-items: center;
             gap: 12px;
             height: 64px;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
         }
 
         .logo {
@@ -98,49 +93,6 @@
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
-        }
-
-                        .lang-switch {
-            display: inline-flex;
-            align-items: center;
-            height: 32px;
-            box-sizing: border-box;
-            background: #151a24;
-            border: 1px solid var(--border-color);
-            padding: 2px 3px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .lang-switch .lang-btn {
-            color: var(--text-muted);
-            text-decoration: none;
-            height: 26px;
-            box-sizing: border-box;
-            padding: 0 7px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lang-switch .lang-btn:hover {
-            color: var(--text-main);
-        }
-
-        .lang-switch .lang-btn.active {
-            background: rgba(0, 210, 255, 0.15);
-            color: var(--accent-cyan);
-        }
-
-        .lang-switch .lang-divider {
-            color: var(--border-color);
-            font-size: 0.72rem;
-            user-select: none;
-            padding: 0 1px;
         }
 
         .nav-links {
@@ -200,187 +152,224 @@
             display: none;
         }
 
+        /* Хлебные крошки */
         .breadcrumbs {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 28px 0 16px;
+            padding: 24px 0 0;
             font-size: 0.85rem;
             color: var(--text-subtle);
-            flex-wrap: wrap;
         }
 
         .breadcrumbs a {
             color: var(--text-muted);
         }
 
+        .breadcrumbs span {
+            margin: 0 8px;
+        }
+
+        /* Шапка статьи */
         .guide-header {
-            margin-bottom: 36px;
-            padding-bottom: 24px;
+            padding: 24px 0 40px;
             border-bottom: 1px solid var(--border-color);
         }
 
         .guide-badge {
             display: inline-block;
-            background: rgba(0, 210, 255, 0.12);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            padding: 3px 10px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 4px 12px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
         .guide-header h1 {
-            font-size: 2.1rem;
-            font-weight: 800;
+            font-size: 2.25rem;
             line-height: 1.25;
+            font-weight: 800;
             letter-spacing: -0.02em;
-            margin-bottom: 12px;
-            color: #fff;
+            margin-bottom: 16px;
         }
 
-        .guide-header .lead {
-            font-size: 1.1rem;
+        .guide-header p.lead {
+            font-size: 1.15rem;
             color: var(--text-muted);
             line-height: 1.6;
         }
 
         .guide-meta {
+            margin-top: 20px;
             display: flex;
-            gap: 20px;
-            margin-top: 18px;
+            gap: 18px;
+            flex-wrap: wrap;
             font-size: 0.85rem;
             color: var(--text-subtle);
-            flex-wrap: wrap;
         }
 
-        .guide-meta-item strong {
-            color: var(--text-main);
+        .guide-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        #lfc-boundary,
+        /* Контент статьи */
+        article {
+            padding: 48px 0;
+        }
+
         article section {
+            margin-bottom: 48px;
             scroll-margin-top: 80px;
-            margin-bottom: 44px;
         }
 
-        article h2 {
-            font-size: 1.45rem;
+        h2 {
+            font-size: 1.5rem;
             font-weight: 700;
-            color: var(--text-main);
-            margin: 32px 0 16px;
             letter-spacing: -0.01em;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        article h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.12);
             color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
             margin: 24px 0 12px;
         }
 
         article p {
-            margin-bottom: 14px;
-            color: #cbd5e1;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1rem;
         }
 
         article ul, article ol {
-            margin: 0 0 18px 24px;
-            color: #cbd5e1;
+            margin: 0 0 20px 24px;
+            color: var(--text-muted);
         }
 
         article li {
             margin-bottom: 8px;
         }
 
-        .info-box {
-            background: rgba(56, 189, 248, 0.07);
-            border-left: 4px solid var(--accent-blue);
-            padding: 16px 18px;
-            border-radius: 0 8px 8px 0;
-            margin: 20px 0;
-            font-size: 0.95rem;
-            color: #e2e8f0;
-        }
-
-        .warning-box {
-            background: rgba(239, 68, 68, 0.08);
-            border-left: 4px solid var(--accent-red);
-            padding: 16px 18px;
-            border-radius: 0 8px 8px 0;
-            margin: 20px 0;
-            font-size: 0.95rem;
-            color: #fca5a5;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-            margin: 20px 0 28px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--bg-card);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        th {
-            background: rgba(0, 0, 0, 0.25);
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
         code {
-            background: rgba(255, 255, 255, 0.08);
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            background: #141a24;
+            color: var(--accent-blue);
             padding: 2px 6px;
             border-radius: 4px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.88em;
-            color: var(--accent-cyan);
+            font-size: 0.9em;
+            border: 1px solid rgba(56, 189, 248, 0.15);
         }
 
         pre {
-            background: #06080d;
+            background: #121620;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 14px 18px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.9rem;
-            color: var(--accent-cyan);
-            margin: 16px 0 22px;
+            border-radius: 8px;
+            padding: 16px 20px;
             overflow-x: auto;
+            margin: 20px 0;
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            line-height: 1.5;
         }
 
+        /* Информационные плашки */
+        .info-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 18px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+        }
+
+        .info-box strong {
+            color: var(--accent-blue);
+            font-size: 0.95rem;
+        }
+
+        .info-box p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.06);
+            border-left: 4px solid var(--accent-red);
+            padding: 18px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+        }
+
+        .warning-box strong {
+            color: var(--accent-red);
+            font-size: 0.95rem;
+        }
+
+        .warning-box p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.06);
+            border-left: 4px solid var(--accent-green);
+            padding: 18px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+        }
+
+        .success-box strong {
+            color: var(--accent-green);
+            font-size: 0.95rem;
+        }
+
+        .success-box p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* Навигация по другим статьям */
         .guide-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin: 50px 0 20px;
+            gap: 20px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
         }
 
         .guide-nav-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 16px 18px;
+            border-radius: 10px;
+            padding: 20px;
             transition: all 0.2s ease;
             display: flex;
             flex-direction: column;
@@ -389,7 +378,7 @@
 
         .guide-nav-card:hover {
             border-color: var(--border-hover);
-            background: var(--bg-card-alt);
+            background: #19202c;
             text-decoration: none;
         }
 
@@ -397,20 +386,22 @@
             font-size: 0.75rem;
             color: var(--text-subtle);
             text-transform: uppercase;
-            font-weight: 600;
+            letter-spacing: 0.05em;
             margin-bottom: 6px;
         }
 
         .guide-nav-title {
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-main);
+            line-height: 1.4;
         }
 
+        /* Подвал */
         footer {
             border-top: 1px solid var(--border-color);
-            padding: 40px 0;
-            margin-top: 60px;
+            padding: 36px 0;
+            background: #0d1117;
             font-size: 0.85rem;
             color: var(--text-subtle);
         }
@@ -423,8 +414,66 @@
             gap: 16px;
         }
 
+        .note-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 18px 0;
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+                        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            box-sizing: border-box;
+            background: #151a24;
+            border: 1px solid var(--border-color);
+            padding: 2px 3px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .lang-switch .lang-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            height: 26px;
+            box-sizing: border-box;
+            padding: 0 7px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-switch .lang-btn:hover {
+            color: var(--text-main);
+        }
+
+        .lang-switch .lang-btn.active {
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        .lang-switch .lang-divider {
+            color: var(--border-color);
+            font-size: 0.72rem;
+            user-select: none;
+            padding: 0 1px;
+        }
+
         @media (max-width: 768px) {
-            .nav-brand {
+        .nav-brand {
                 gap: 8px;
             }
 
@@ -458,8 +507,22 @@
                 position: static;
             }
 
+            .guide-header {
+                padding: 16px 0 24px;
+            }
+
             .guide-header h1 {
                 font-size: 1.55rem;
+                line-height: 1.25;
+            }
+
+            .guide-header p.lead {
+                font-size: 0.95rem;
+            }
+
+            .guide-meta {
+                flex-direction: column;
+                gap: 8px;
             }
 
             .guide-nav-grid {
@@ -469,14 +532,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Navigation -->
     <header class="site-header">
         <div class="container nav-container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo">
                     <span>MSI Claw Suite</span>
-                    <span class="logo-badge">Guide</span>
+                    <span class="logo-badge">Hub</span>
                 </a>
                 <div class="lang-switch">
                     <a href="../../guides/vrr-display.html" class="lang-btn" data-lang="ru">RU</a>
@@ -485,225 +546,123 @@
                 </div>
             </div>
             <ul class="nav-links">
-                <li><a href="../index.html#guides">All Guides</a></li>
-                <li><a href="../index.html#resolutions">16:10 Resolutions</a></li>
-                <li><a href="../index.html#optimize">OS Debloat</a></li>
-                <li><a href="../index.html#downloads">Downloads</a></li>
+                <li><a href="setup-guide.html">Setup</a></li>
+                <li><a href="vrr-display.html">VRR</a></li>
+                <li><a href="power-and-sleep.html">Power</a></li>
+                <li><a href="memory-and-stability.html">Memory</a></li>
+                <li><a href="software-choice.html">Software</a></li>
+                <li><a href="game-tuning.html">Games</a></li>
             </ul>
-            <a href="../index.html" class="btn-back" aria-label="Back">
-                <svg class="btn-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span class="btn-back-desktop">Back to Overview</span>
-                <span class="btn-back-mobile">Back</span>
+            <a href="../index.html" class="btn-back">
+                <span class="btn-back-desktop">← Home</span>
+                <span class="btn-back-mobile">←</span>
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Breadcrumbs -->
         <div class="breadcrumbs">
-            <a href="../index.html">Home</a>
-            <span>/</span>
-            <a href="../index.html#guides">Knowledge Base</a>
-            <span>/</span>
-            Display &amp; Variable Refresh Rate (VRR)
-        </div>
-
-        <!-- Guide Header -->
-        <div class="guide-header">
-            <span class="guide-badge">Hardware: Display Subsystem</span>
-            <h1>Display and Variable Refresh Rate (VRR) on MSI Claw</h1>
-            <p class="lead">
-                CSW PN8007QB1-2 panel, DisplayID 2.0 descriptor, 48..120 Hz vs 60..120 Hz ranges, LFC behavior, and 6500K calibration.
-            </p>
-            <div class="guide-meta">
-                <div class="guide-meta-item">
-                    <span>Hardware:</span>
-                    <strong>MSI Claw 8 AI+, Claw 7 AI+, Claw A1M</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Panel:</span>
-                    <strong>8" IPS 1920x1200 120Hz VRR</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Reading Time:</span>
-                    <strong>5 minutes</strong>
-                </div>
-            </div>
+            <a href="../index.html">Home</a> / <span>Display and VRR</span>
         </div>
 
         <article>
-            <section id="hardware">
-                <h2>1. CSW PN8007QB1-2 Panel and DisplayID 2.0</h2>
-                <p>
-                    The MSI Claw 8 AI+ uses an 8" IPS panel at 1920x1200 (16:10, 120 Hz). Its 48..120 Hz VRR range is stored in the TCON's DisplayID 2.0 descriptor over eDP, bypassing legacy EDID 1.4 Range Limits restrictions.
-                </p>
-            </section>
+            <div class="article-header">
+                <h1>Display, Variable Refresh Rate (VRR) and 16:10 modes</h1>
+                <p class="article-meta">Unlock the full CSW PN8007QB1-2 panel range through CarbonLake without editing EEPROM.</p>
+            </div>
+            <h2>1. CSW PN8007QB1-2 panel and DisplayID 2.0</h2>
+<p>The MSI Claw 8 AI+ uses an 8-inch IPS panel (<code>CSW PN8007QB1-2</code>) with native <code>1920x1200</code> (16:10) resolution and <code>120 Hz</code> max refresh rate. Its timing controller (TCON) reports a hardware VRR range of <code>48..120 Hz</code> via DisplayID 2.0.</p>
 
-            <section id="ranges">
-                <h2>2. Hardware vs Active Ranges (48..120 Hz vs 60..120 Hz)</h2>
-                <p>
-                    Panel specs specify 48..120 Hz, yet Windows 11 and the stock Intel driver operate within 60..120 Hz by default.
-                </p>
+<h2>2. Active VRR profiles in CarbonLake</h2>
+<p>Out of the box, the Intel driver clamps the active VRR floor to <code>60 Hz</code> (<code>COMPATIBLE</code> profile). <code>DisplayGraphicsEngine</code> inside <code>CarbonLake</code> switches profiles directly via <code>ControlLib.dll</code>:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Profile</th>
+            <th>VRR range</th>
+            <th>Recommended use</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>EXCELLENT</code></td>
+            <td><code>48..120 Hz</code></td>
+            <td>Default for gaming: true hardware 1x VRR down to 48 FPS.</td>
+        </tr>
+        <tr>
+            <td><code>COMPATIBLE</code></td>
+            <td><code>60..120 Hz</code></td>
+            <td>Stock Intel driver default.</td>
+        </tr>
+        <tr>
+            <td><code>OFF</code></td>
+            <td><code>120 Hz</code> (fixed)</td>
+            <td>Fallback for titles that misbehave with adaptive sync.</td>
+        </tr>
+    </tbody>
+</table>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Parameter</th>
-                                <th>Panel Spec</th>
-                                <th>Stock Intel (COMPATIBLE)</th>
-                                <th>EXCELLENT Profile (ArcSyncSwitch)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>VRR Range</strong></td>
-                                <td>48..120 Hz</td>
-                                <td>60..120 Hz</td>
-                                <td>48..120 Hz + LFC (below 48 FPS)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Source</strong></td>
-                                <td>DisplayID 2.0 (TCON)</td>
-                                <td>Intel Arc driver + Windows DRR</td>
-                                <td>ControlLib.dll (native 1x VRR)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Behavior</strong></td>
-                                <td>Hardware ceiling</td>
-                                <td>Flicker-free 2D desktop; early LFC below 60 FPS</td>
-                                <td>Smooth 1x VRR pacing across 48..60 FPS in games</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+<h2>3. LFC and the 116 FPS cap</h2>
+<ul>
+    <li><strong>LFC (Low Framerate Compensation):</strong> toggled independently of the VRR profile via <code>D3DKMTEscape</code> inside <code>CarbonLake</code>. Below the minimum threshold, frames are doubled or tripled to maintain smooth pacing (for example, 35 FPS runs at 70 Hz).</li>
+    <li><strong>Upper VRR ceiling:</strong> on a 120 Hz display, capping at <code>116</code> or <code>117 FPS</code> keeps games inside the VRR window and avoids V-Sync latency spikes at 120 Hz.</li>
+    <li><strong>Statistics overlays:</strong> active external FPS/telemetry overlays can break 60 FPS frame pacing. Use the lightweight built-in <code>CarbonLake</code> OSD instead of RTSS.</li>
+</ul>
 
-                <ul>
-                    <li>
-                        <strong>2D Flicker Protection:</strong> Dropping below 60 Hz on static bright backgrounds causes slight IPS capacitor voltage drift and faint flicker, so the driver locks the desktop floor at 60 Hz.
-                    </li>
-                    <li>
-                        <strong>Windows 11 DRR:</strong> On the desktop, Windows idles at 60 Hz for battery efficiency and ramps to 120 Hz on cursor movement, scrolling, or animations.
-                    </li>
-                    <li>
-                        <strong>Unlocking 48 Hz in Games:</strong> The stock <code>COMPATIBLE</code> profile keeps 1x VRR clamped at 60 Hz even in 3D titles. Switching to <code>EXCELLENT</code> via <a href="../index.html#apps">ArcSyncSwitch</a> unlocks the full 48..120 Hz hardware floor.
-                    </li>
-                </ul>
-            </section>
+<h2>4. 16:10 resolutions (1600x1000 and 1536x960)</h2>
+<p>The <strong>Display</strong> tab in <code>CarbonLake</code> offers three clean 16:10 modes with no black bars or aspect distortion:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Resolution</th>
+            <th>Scale vs 1200p</th>
+            <th>GPU load reduction</th>
+            <th>Best fit</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>1920x1200</code></td>
+            <td><code>1.00x</code></td>
+            <td>0%</td>
+            <td>Desktop, indies, and light titles.</td>
+        </tr>
+        <tr>
+            <td><code>1600x1000</code></td>
+            <td><code>1.20x</code></td>
+            <td>~30.5%</td>
+            <td>Middle step between 1200p sharpness and higher FPS.</td>
+        </tr>
+        <tr>
+            <td><code>1536x960</code></td>
+            <td><code>1.25x</code> (80%)</td>
+            <td>~36%</td>
+            <td>Heavy AAA titles paired with XeSS or FSR.</td>
+        </tr>
+    </tbody>
+</table>
+<p><code>Optimize-Handheld</code> sets GPU scaling to <code>Maintain Aspect Ratio</code> so reduced resolutions scale properly.</p>
 
-            <section id="why-not-30hz">
-                <h2>3. LFC Physics and Why 30 Hz VRR Mods Fail</h2>
-                <p>
-                    Lowering the VRR floor to 30 or 36 Hz via CRU breaks LFC scaling and causes visible IPS strobing.
-                </p>
-
-                <h3>Low Framerate Compensation (LFC)</h3>
-                <p>
-                    LFC requires at least a 2x ratio between maximum and minimum refresh rates:
-                </p>
-                <pre>LFC Ratio = Max / Min &gt;= 2.0  |  120 Hz / 48 Hz = 2.5x</pre>
-                <p>
-                    Below 48 FPS (with 48..120 Hz active), the driver doubles or triples scanouts cleanly: 35 FPS runs at 70 Hz (2x), 30 FPS at 60 Hz (2x) or 90 Hz (3x), and 40 FPS at 80 Hz (2x).
-                </p>
-
-                <div class="info-box" id="lfc-boundary">
-                    <strong>VRR Envelope, 116 FPS Cap, and Micro-Stutter Fix:</strong>
-                    <p style="margin-top: 6px;">
-                        <strong>Upper Cap (116..117 FPS):</strong> Hitting 120.0 FPS disengages VRR, triggering tearing (V-Sync off) or buffering delay (V-Sync on). Capping at 116 FPS leaves ~0.3 ms of headroom to stay locked inside VRR with minimal lag.
-                    </p>
-                    <p style="margin-top: 6px;">
-                        <strong>Stock Profile (COMPATIBLE) vs ArcSyncSwitch:</strong> In the stock Intel driver profile (<code>COMPATIBLE</code>), the 1x VRR floor sits at 60 Hz, pushing the driver into LFC below ~60 FPS and causing pacing flutter near the boundary. <a href="../index.html#apps">ArcSyncSwitch</a> calls <code>ControlLib.dll</code> to enable the native <code>EXCELLENT</code> profile (48..120 Hz), moving the LFC threshold down to 48 Hz so 50..60 FPS caps run smoothly, custom 16:10 modes stay intact, and a logon task restores it at sign-in.
-                    </p>
-                    <p style="margin-top: 6px;">
-                        <strong>Statistics Overlays:</strong> Even under 48..120 Hz, on-screen performance telemetry overlays can break smoothness at 60 FPS. Disable any stats overlay if micro-stutter appears around 60 FPS.
-                    </p>
-                </div>
-
-                <div class="warning-box">
-                    <strong>Penalties of Forcing 30 Hz via CRU:</strong>
-                    <ul>
-                        <li><strong>Subpixel Strobing:</strong> at 30 Hz (~33.3 ms dwell), IPS cells lose charge before the next refresh, producing severe flicker.</li>
-                        <li><strong>Broken LFC Multipliers:</strong> a 30..120 Hz (4.0x) range causes irregular 2x/3x/4x switching and pacing stutter.</li>
-                        <li><strong>TCON Blackouts:</strong> running below the 48 Hz Pixel Clock floor causes PLL phase loss and 1-2 second black screens.</li>
-                    </ul>
-                </div>
-
-                <h3>120 Hz + VRR vs Fixed 48 Hz</h3>
-                <ul>
-                    <li><strong>120 Hz + VRR:</strong> for demanding titles with fluctuating framerates dipping below 48 FPS (LFC keeps motion smooth).</li>
-                    <li><strong>48 Hz + V-Sync:</strong> for maximum battery life in games holding a steady 48 FPS; lowers eDP controller draw and caps GPU output at 48 frames.</li>
-                </ul>
-            </section>
-
-            <section id="resolutions-vrr">
-                <h2>4. Custom 1600x1000 and 1536x960 Without Losing VRR</h2>
-                <p>
-                    <code>handheld-resolution-pack</code> adds 1600x1000 (1.20x) and 1536x960 (1.25x) via Windows Registry <code>EDID_OVERRIDE</code> entries without modifying DisplayID 2.0, keeping 48..120 Hz TCON timing intact.
-                </p>
-                <p>
-                    In <strong>Intel Graphics Command Center</strong> (Display), set <strong>Scaling Mode</strong> to <code>GPU Scaling</code> and <strong>Scaling Method</strong> to <code>Preserve Aspect Ratio</code> to keep true 16:10 geometry.
-                </p>
-                <div class="info-box" style="margin-top: 12px;">
-                    Custom resolutions with GPU display scaling work best for games without frame generation, or paired with FSR FG when preserving pacing under severe GPU bottlenecks is critical (at the cost of sharpness). With XeSS FG enabled, keep native 1920x1200 to prevent input latency and micro-stutter. See details in <a href="game-tuning.html#native-frame-gen" style="font-weight: 700; color: var(--accent-cyan);">Game Tuning: Native Frame Generation →</a>.
-                </div>
-            </section>
-
-            <section id="calibration-icc">
-                <h2>5. 6500K Color Calibration (Optional)</h2>
-                <p>
-                    Out of the box, the MSI Claw 8 AI+ white point measures cool at ~7852K (<a href="https://www.notebookcheck.net/MSI-Claw-8-AI-review-The-best-gaming-handheld-thanks-to-Intel-Lunar-Lake.974004.0.html" target="_blank">Notebookcheck review</a>). The ICC profile calibrates white balance to sRGB 6500K (D65).
-                </p>
-                <ol>
-                    <li>Download <a href="../../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm" style="font-weight: 600;">PN8007QB1_2_cal.icm (26 KB)</a>.</li>
-                    <li>Open <code>colorcpl.exe</code>, select the internal display, and enable "Use my settings for this device".</li>
-                    <li>Click "Add", choose the <code>.icm</code> file, and click "Set as Default Profile".</li>
-                </ol>
-                <p>
-                    In windowed and borderless fullscreen games, Windows 11 retains the profile via the built-in <code>Calibration Loader</code> task with no third-party loaders needed.
-                </p>
-            </section>
+<h2>5. Optional 6500K color profile</h2>
+<p>The factory white point measures around <code>7852K</code> (cool blue tint). You can download <a href="../../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">PN8007QB1_2_cal.icm (26 KB)</a> (measured by Notebookcheck targeting 6500K sRGB) and load it through native Windows Color Management with no extra apps.</p>
         </article>
-
-        <!-- Navigation Grid -->
-        <div class="guide-nav-grid">
-            <a href="game-tuning.html" class="guide-nav-card" style="border-color: rgba(0, 210, 255, 0.35);">
-                <div>
-                    <div class="guide-nav-label" style="color: var(--accent-cyan);">Game Tuning</div>
-                    <div class="guide-nav-title">Game Tuning, Upscaling, and Maximum FPS →</div>
-                </div>
-            </a>
-            <a href="power-and-sleep.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Next Guide</div>
-                    <div class="guide-nav-title">Power Tuning, S4 Hibernation &amp; TDP (PL1/PL2) →</div>
-                </div>
-            </a>
-        </div>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <p>MSI Claw Suite • Display Guide • Author: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">MIT License. Verified on MSI Claw 8 AI+ hardware platform.</p>
-            </div>
-            <div>
-                <a href="../index.html" style="color: var(--text-subtle);">Back to Home</a>
-            </div>
+            <div>MSI Claw Suite • Stack: CarbonLake, Optimize-Handheld, OptiClick</div>
+            <div><a href="../index.html">← Back to home</a></div>
         </div>
     </footer>
 
     <script>
+        localStorage.setItem('site_lang', 'en');
         document.querySelectorAll('.lang-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var lang = this.getAttribute('data-lang');
-                if (lang) {
-                    localStorage.setItem('site_lang', lang);
-                }
+                if (lang) localStorage.setItem('site_lang', lang);
             });
         });
     </script>
-
 </body>
 </html>

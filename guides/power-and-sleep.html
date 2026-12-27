@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Питание, спящий режим S4 и настройка TDP (PL1/PL2) на MSI Claw</title>
-    <meta name="description" content="Полное руководство по энергоэффективности MSI Claw: перевод с опасного S0 Modern Standby на S4 гибернацию, стабильный акустический профиль правила PL2 = PL1 + 1W и профили мощности.">
+    <title>Гибернация S4, TDP (PL1/PL2) и кривая кулеров на MSI Claw</title>
+    <meta name="description" content="Почему для игр рекомендуется гибернация S4 вместо S0 Modern Standby, настройка PL1/PL2 и кулеров >75% в CarbonLake.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -225,20 +225,38 @@
         }
 
         h2 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: -0.01em;
             color: var(--text-main);
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         h3 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--text-main);
-            margin: 28px 0 14px;
+            margin: 24px 0 12px;
         }
 
         article p {
@@ -337,40 +355,6 @@
             color: var(--text-muted);
         }
 
-        /* Таблицы */
-        .table-wrap {
-            overflow-x: auto;
-            margin: 24px 0;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--bg-card);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            background: #181e2b;
-            color: var(--text-main);
-            padding: 12px 16px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        td {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-muted);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
         /* Навигация по другим статьям */
         .guide-nav-grid {
             display: grid;
@@ -428,6 +412,16 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
+        }
+
+        .note-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 18px 0;
+            font-size: 0.94rem;
+            color: var(--text-muted);
         }
         .nav-brand {
             display: flex;
@@ -538,14 +532,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Навигация -->
     <header class="site-header">
-                <div class="container nav-container">
+        <div class="container nav-container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo">
                     <span>MSI Claw Suite</span>
-                    <span class="logo-badge">Guide</span>
+                    <span class="logo-badge">Hub</span>
                 </a>
                 <div class="lang-switch">
                     <span class="lang-btn active">RU</span>
@@ -554,208 +546,79 @@
                 </div>
             </div>
             <ul class="nav-links">
-                <li><a href="../index.html#guides">Все статьи</a></li>
-                <li><a href="../index.html#resolutions">Разрешения 16:10</a></li>
-                <li><a href="../index.html#optimize">Очистка ОС</a></li>
-                <li><a href="../index.html#downloads">Загрузки</a></li>
+                <li><a href="setup-guide.html">Установка</a></li>
+                <li><a href="vrr-display.html">VRR</a></li>
+                <li><a href="power-and-sleep.html">Питание</a></li>
+                <li><a href="memory-and-stability.html">Память</a></li>
+                <li><a href="software-choice.html">Софт</a></li>
+                <li><a href="game-tuning.html">Игры</a></li>
             </ul>
-            <a href="../index.html" class="btn-back" aria-label="Назад">
-                <svg class="btn-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span class="btn-back-desktop">На главную</span>
-                <span class="btn-back-mobile">Назад</span>
+            <a href="../index.html" class="btn-back">
+                <span class="btn-back-desktop">← На главную</span>
+                <span class="btn-back-mobile">←</span>
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Хлебные крошки -->
         <div class="breadcrumbs">
-            <a href="../index.html">Главная</a>
-            <span>/</span>
-            <a href="../index.html#guides">База знаний</a>
-            <span>/</span>
-            Питание, спящий режим и TDP
+            <a href="../index.html">Главная</a> / <span>Питание и сон</span>
         </div>
 
-        <!-- Заголовок статьи -->
-        <div class="guide-header">
-            <span class="guide-badge">Энергоэффективность и охлаждение</span>
-            <h1>Настройка питания, спящего режима S4 и теплопакета (TDP) на MSI Claw</h1>
-            <p class="lead">
-                Опасности S0 Modern Standby, переход на гибернацию S4, формула PL2 = PL1 + 1W, 3 сценария TDP и разблокировка кулеров выше 75%.
-            </p>
-            <div class="guide-meta">
-                <div class="guide-meta-item">
-                    <span>Устройства:</span>
-                    <strong style="color: var(--text-main);">MSI Claw 8 AI+, Claw 7 AI+, Claw A1M</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Платформа:</span>
-                    <strong style="color: var(--text-main);">Intel Core Ultra (Lunar Lake, Meteor Lake)</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Время чтения:</span>
-                    <strong style="color: var(--text-main);">6 минут</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- Статья -->
         <article>
-            <section id="s0-standby">
-                <h2>1. Проблема S0 Modern Standby</h2>
-                <p>
-                    По умолчанию Windows 11 использует сон S0 Low Power Idle (Modern Standby): питание ЦП и Wi-Fi сохраняется ради фоновых обновлений и телеметрии.
-                </p>
-                <div class="warning-box">
-                    <strong>Риски S0 на портативке:</strong>
-                    <ul>
-                        <li><strong>Перегрев в чехле:</strong> фоновое обновление может разбудить процессор в закрытом чехле без притока воздуха, разогревая плату до 90-95°C и разрушая батарею.</li>
-                        <li><strong>Саморазряд:</strong> за ночь консоль теряет 25%..100% заряда.</li>
-                    </ul>
-                </div>
-            </section>
+            <div class="article-header">
+                <h1>Питание, гибернация S4 и теплопакет (TDP)</h1>
+                <p class="article-meta">Стабильная пауза в играх через гибернацию, точная настройка PL1/PL2 и снятие лимита вентиляторов 75% в CarbonLake.</p>
+            </div>
+            <h2>1. Почему рекомендуется гибернация (S4), а не сон S0</h2>
+<p>MSI Claw 8 AI+ использует <code>S0 Modern Standby</code>. На практике графический драйвер Intel нестабильно удерживает контекст запущенных игр во сне S0: после пробуждения встречаются вылеты игры, падение частот GPU, чёрный экран или незаметный нагрев и разряд консоли в чехле.</p>
+<div class="callout warning">
+    <strong>Рекомендация стека:</strong> используйте <strong>гибернацию (S4)</strong> для паузы с запущенной игрой и переноски консоли. Состояние ОЗУ сохраняется на SSD, энергопотребление равно нулю, а выход из S4 занимает несколько секунд.
+</div>
 
-            <section id="s4-hibernation">
-                <h2>2. Переход на S4 (Гибернация)</h2>
-                <p>
-                    В режиме S4 Windows сбрасывает ОЗУ в <code>hiberfil.sys</code> на SSD и полностью обесточивает плату.
-                </p>
+<h2>2. Изменение поведения Optimize-Handheld</h2>
+<p>В отличие от ранних версий, актуальный <code>Optimize-Handheld</code> <strong>не переключает S0/S4 автоматически</strong>. Скрипт только отключает быстрый запуск (<code>HiberbootEnabled = 0</code>) и раскрывает скрытые параметры электропитания Windows.</p>
+<ul>
+    <li>Назначение кнопки питания и таймеров гибернации задаётся вручную в параметрах электропитания Windows.</li>
+    <li>Для быстрого ручного перехода в гибернацию используйте отдельную кнопку <code>Гибернация</code> на вкладке <strong>Ещё</strong> в виджете <code>CarbonLake</code> (рядом с ней оставлена отдельная кнопка <code>Сон</code> на случай кратковременной паузы на рабочем столе).</li>
+</ul>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Характеристика</th>
-                                <th>S0 Modern Standby (Сток)</th>
-                                <th>S4 Гибернация (Рекомендуется)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Разряд в покое</strong></td>
-                                <td>3-8% в час</td>
-                                <td>0% (полное обесточивание)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Нагрев в рюкзаке</strong></td>
-                                <td>Высокий (фоновые пробуждения)</td>
-                                <td>Исключен</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Состояние игры</strong></td>
-                                <td>Возможны вылеты</td>
-                                <td>100% сохранение памяти</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Выход из режима</strong></td>
-                                <td>1-2 секунды</td>
-                                <td>6-9 секунд с SSD PCIe 4.0</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+<h2>3. Теплопакет TDP (PL1/PL2) и CPU Boost</h2>
+<p>Управление питанием процессора в <code>CarbonLake</code> работает напрямую через <code>MSI_ACPI</code> и <code>powrprof.dll</code>:</p>
+<ul>
+    <li><strong>Рабочая зона от батареи:</strong> хороший ориентир для баланса FPS и нагрева на Lunar Lake составляет около <code>20..21 Вт</code> (для лёгких игр достаточно <code>15..17 Вт</code>).</li>
+    <li><strong>Правило <code>PL2 = PL1 + 1W</code>:</strong> отдельный переключатель в <code>CarbonLake</code> удерживает короткий лимит мощности почти равным длительному, убирая резкие скачки частот, температуры и шума.</li>
+    <li><strong><code>CPU Boost</code>:</strong> для GPU-зависимых игр его можно отключать, освобождая теплопакет для Arc 140V. В CPU-зависимых движках (например, Ubisoft Anvil) буст и запас по PL2 лучше включать.</li>
+    <li><strong>Тонкий тюнинг:</strong> при необходимости в раскрывающемся блоке на вкладке <strong>Главная</strong> доступны <code>EPP</code>, лимиты частот P/E-ядер, парковка и диапазон частот GPU.</li>
+</ul>
 
-                <div class="info-box" style="margin-bottom: 14px;">
-                    <strong>Автонастройка:</strong> категория <strong>Power</strong> в <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> автоматически включает S4 (таймаут сна S0 = 0, автогибернация 10 мин от батареи / 60 мин от сети, кнопки на гибернацию, отключение wake timers).
-                </div>
+<h2>4. Кривая вентиляторов и снятие лимита 75%</h2>
+<p>Штатный <code>MSI Center M</code> ограничивает максимальные обороты на отметке <code>75%</code> (80°C = 67%, 88°C = 75%). Вкладка <strong>Охлаждение</strong> в <code>CarbonLake</code> позволяет:</p>
+<ul>
+    <li>задавать единую 6-точечную кривую для обоих вентиляторов;</li>
+    <li>снимать заводской потолок 75% при высоких температурах;</li>
+    <li>включать удержание пользовательской кривой после пробуждения (<code>FanLatchGuard</code>).</li>
+</ul>
 
-                <h3>Ручная настройка (PowerShell от администратора):</h3>
-                <pre>powercfg /hibernate on
-powercfg /h /type full</pre>
-                <p>
-                    Далее: <code>Win + R</code> → <code>control powercfg.cpl</code> → «Действие кнопки питания» → «Изменение параметров, которые сейчас недоступны» → задайте <strong>«Гибернация»</strong> для батареи и сети и сохраните.
-                </p>
-            </section>
-
-            <section id="tdp-tuning">
-                <h2>3. Теплопакет TDP (PL1/PL2) и буст ЦП по оверлею</h2>
-                <div class="info-box">
-                    <strong>Держите PL2 выключенным:</strong> в ClawTweaks тумблер PL2 выключен по умолчанию (<code>PL2 = PL1 + 1W</code>), исключая скачки до 37 Вт и рев кулеров. Целевая частота ГПУ в оверлее: <strong>1950 МГц</strong> на Lunar Lake (Claw 8 AI+) и <strong>2250 МГц</strong> на Meteor Lake (Claw A1M).
-                </div>
-
-                <h3>Три сценария по оверлею (вызов правой кнопкой Claw):</h3>
-                <ul>
-                    <li><strong>1. Упор в GPU (загрузка 99:100%, 1950 МГц ровно):</strong> отключите турбобуст ЦП; при ровном фреймтайме и подгрузке локаций оставьте буст выключенным.</li>
-                    <li><strong>2. Процессор душит GPU (GPU &lt;100% или просадки ниже 1950 МГц):</strong> отключите турбобуст ЦП, чтобы освободить питание графике до 1950 МГц; от батареи поставьте PL1 на 1 Вт ниже реального пика.</li>
-                    <li><strong>3. Процессорозависимая игра (стратегии, эмуляторы, Ubisoft Anvil):</strong> включите турбобуст ЦП, переведите тумблер PL2 в «Вкл» (+3..5 Вт к PL1) и поднимите лимиты (рекомендуется от сети).</li>
-                </ul>
-
-                <h4>Ориентиры мощности:</h4>
-                <ul>
-                    <li><strong>Типовой 3D-гейминг:</strong> <code>PL1 = 20 Вт</code>, <code>PL2 = 21 Вт</code> без буста ЦП: ГПУ держит 1950 МГц при умеренном нагреве.</li>
-                    <li><strong>Лимит FPS вместо урезания ватт:</strong> фиксация 40/45/60 FPS в ClawTweaks автоматически снижает потребление с запасом на пики.</li>
-                    <li><strong>Максимум автономности (2D, новеллы, ретро):</strong> <code>PL1 = 8 Вт</code>, <code>PL2 = 9 Вт</code> + лок FPS.</li>
-                </ul>
-
-                <div class="warning-box" style="margin-top: 14px;">
-                    <strong>Док-станция и БП 65 Вт:</strong> штатный адаптер 65 Вт рассчитан только на консоль. С док-станцией, внешним экраном и 30:35 Вт TDP батарея начинает разряжаться; используйте блок питания <strong>100 Вт Power Delivery</strong>.
-                </div>
-
-                <div class="info-box" style="margin-top: 14px; border-left-color: var(--accent-cyan); background: rgba(0, 210, 255, 0.06);">
-                    Апскейлинг XeSS/FSR, лимиты FPS и Endurance Gaming: <a href="game-tuning.html" style="font-weight: 700; color: var(--accent-cyan);">Настройка игр →</a>.
-                </div>
-            </section>
-
-            <section id="fan-curves">
-                <h2>4. Кривая кулеров: снятие лимита 75%</h2>
-                <p>
-                    В контроллере EC задано 6 точек (0°C, 50°C, 60°C, 70°C, 80°C, 88°C), где стоковый профиль зажат на 67% и 75% на верхних двух точках (при &gt;20 Вт это ведет к 85:90°C и троттлингу).
-                </p>
-                <div class="warning-box">
-                    <strong>Разблокировка в ClawTweaks:</strong> на вкладке кулеров включите <strong>Extended range &gt;75</strong> внизу, поднимите точки 80°C и 88°C до <strong>85%</strong> и <strong>120%</strong> и нажмите <strong>Apply Fan Curve</strong>.
-                </div>
-                <p>
-                    <strong>Тихая кривая сообщества</strong> (для MSI Center M <em>User Scenario → Fan Speed → Advanced</em> или ClawTweaks под легкие задачи):
-                </p>
-                <pre>5%, 5%, 25%, 65%, 75%, 100%</pre>
-                <p>
-                    <strong>Свист дросселей (Coil Whine):</strong> при писке цепей питания под перепадами нагрузки включите максимальный продув (Cooler Boost или 100-150%) на 5 минут для термостабилизации.
-                </p>
-            </section>
+<h2>5. Лимит заряда батареи</h2>
+<p>На вкладке <strong>Ещё</strong> доступен выбор порога заряда: <code>60%</code> (работа в основном от сети), <code>80%</code> (сбалансированный износ) и <code>100%</code> (поездки).</p>
         </article>
-
-        <!-- Навигация по другим статьям -->
-        <div class="guide-nav-grid">
-            <a href="vrr-display.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Предыдущее руководство</div>
-                    <div class="guide-nav-title">← Экран, переменная частота VRR, LFC и калибровка ICC</div>
-                </div>
-            </a>
-            <a href="memory-and-stability.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Следующее руководство</div>
-                    <div class="guide-nav-title">Память GPU, файл подкачки и стабильность системы →</div>
-                </div>
-            </a>
-        </div>
     </main>
 
-    <!-- Подвал -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <p>MSI Claw Suite • Руководство по питанию • Автор: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">Лицензия MIT. Проверено на аппаратной платформе MSI Claw 8 AI+.</p>
-            </div>
-            <div>
-                <a href="../index.html" style="color: var(--text-subtle);">На главную страницу</a>
-            </div>
+            <div>MSI Claw Suite • Стек: CarbonLake, Optimize-Handheld, OptiClick</div>
+            <div><a href="../index.html">← Вернуться на главную</a></div>
         </div>
     </footer>
-
 
     <script>
         document.querySelectorAll('.lang-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var lang = this.getAttribute('data-lang');
-                if (lang) {
-                    localStorage.setItem('site_lang', lang);
-                }
+                if (lang) localStorage.setItem('site_lang', lang);
             });
         });
     </script>
-
 </body>
 </html>

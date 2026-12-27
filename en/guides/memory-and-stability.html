@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GPU Memory, Pagefile and System Stability on MSI Claw</title>
-    <meta name="description" content="Memory analysis of MSI Claw: LPDDR5x architecture, Intel Arc memory allocation in Windows, locking 16 GB pagefile to eliminate DXGI crashes, and core isolation details.">
+    <title>GPU memory, 16 GB pagefile, BitLocker and stability on MSI Claw</title>
+    <meta name="description" content="Unified LPDDR5x memory on MSI Claw 8 AI+, static 16 GB pagefile, BitLocker overhead, and why HVCI stays enabled with CarbonLake.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -58,7 +58,7 @@
             padding: 0 20px;
         }
 
-        /* Navigation */
+        /* Навигация */
         .site-header {
             position: sticky;
             top: 0;
@@ -74,12 +74,6 @@
             align-items: center;
             gap: 12px;
             height: 64px;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
         }
 
         .logo {
@@ -99,49 +93,6 @@
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
-        }
-
-                        .lang-switch {
-            display: inline-flex;
-            align-items: center;
-            height: 32px;
-            box-sizing: border-box;
-            background: #151a24;
-            border: 1px solid var(--border-color);
-            padding: 2px 3px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .lang-switch .lang-btn {
-            color: var(--text-muted);
-            text-decoration: none;
-            height: 26px;
-            box-sizing: border-box;
-            padding: 0 7px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lang-switch .lang-btn:hover {
-            color: var(--text-main);
-        }
-
-        .lang-switch .lang-btn.active {
-            background: rgba(0, 210, 255, 0.15);
-            color: var(--accent-cyan);
-        }
-
-        .lang-switch .lang-divider {
-            color: var(--border-color);
-            font-size: 0.72rem;
-            user-select: none;
-            padding: 0 1px;
         }
 
         .nav-links {
@@ -201,7 +152,7 @@
             display: none;
         }
 
-        /* Breadcrumbs */
+        /* Хлебные крошки */
         .breadcrumbs {
             padding: 24px 0 0;
             font-size: 0.85rem;
@@ -216,7 +167,7 @@
             margin: 0 8px;
         }
 
-        /* Article Header */
+        /* Шапка статьи */
         .guide-header {
             padding: 24px 0 40px;
             border-bottom: 1px solid var(--border-color);
@@ -224,9 +175,9 @@
 
         .guide-badge {
             display: inline-block;
-            background: rgba(168, 85, 247, 0.1);
-            color: var(--accent-purple);
-            border: 1px solid rgba(168, 85, 247, 0.25);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.25);
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.82rem;
@@ -263,7 +214,7 @@
             gap: 6px;
         }
 
-        /* Article Content */
+        /* Контент статьи */
         article {
             padding: 48px 0;
         }
@@ -274,20 +225,38 @@
         }
 
         h2 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: -0.01em;
             color: var(--text-main);
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         h3 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--text-main);
-            margin: 28px 0 14px;
+            margin: 24px 0 12px;
         }
 
         article p {
@@ -328,7 +297,7 @@
             line-height: 1.5;
         }
 
-        /* Info boxes */
+        /* Информационные плашки */
         .info-box {
             background: rgba(56, 189, 248, 0.05);
             border-left: 4px solid var(--accent-blue);
@@ -386,7 +355,7 @@
             color: var(--text-muted);
         }
 
-        /* Guide navigation grid */
+        /* Навигация по другим статьям */
         .guide-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -428,7 +397,7 @@
             line-height: 1.4;
         }
 
-        /* Footer */
+        /* Подвал */
         footer {
             border-top: 1px solid var(--border-color);
             padding: 36px 0;
@@ -454,10 +423,57 @@
             font-size: 0.94rem;
             color: var(--text-muted);
         }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
 
+                        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            box-sizing: border-box;
+            background: #151a24;
+            border: 1px solid var(--border-color);
+            padding: 2px 3px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .lang-switch .lang-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            height: 26px;
+            box-sizing: border-box;
+            padding: 0 7px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-switch .lang-btn:hover {
+            color: var(--text-main);
+        }
+
+        .lang-switch .lang-btn.active {
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        .lang-switch .lang-divider {
+            color: var(--border-color);
+            font-size: 0.72rem;
+            user-select: none;
+            padding: 0 1px;
+        }
 
         @media (max-width: 768px) {
-            .nav-brand {
+        .nav-brand {
                 gap: 8px;
             }
 
@@ -516,14 +532,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Navigation -->
     <header class="site-header">
         <div class="container nav-container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo">
                     <span>MSI Claw Suite</span>
-                    <span class="logo-badge">Guide</span>
+                    <span class="logo-badge">Hub</span>
                 </a>
                 <div class="lang-switch">
                     <a href="../../guides/memory-and-stability.html" class="lang-btn" data-lang="ru">RU</a>
@@ -532,176 +546,75 @@
                 </div>
             </div>
             <ul class="nav-links">
-                <li><a href="../index.html#guides">All Guides</a></li>
-                <li><a href="../index.html#resolutions">16:10 Resolutions</a></li>
-                <li><a href="../index.html#optimize">OS Debloat</a></li>
-                <li><a href="../index.html#downloads">Downloads</a></li>
+                <li><a href="setup-guide.html">Setup</a></li>
+                <li><a href="vrr-display.html">VRR</a></li>
+                <li><a href="power-and-sleep.html">Power</a></li>
+                <li><a href="memory-and-stability.html">Memory</a></li>
+                <li><a href="software-choice.html">Software</a></li>
+                <li><a href="game-tuning.html">Games</a></li>
             </ul>
-            <a href="../index.html" class="btn-back" aria-label="Back">
-                <svg class="btn-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span class="btn-back-desktop">Back to Overview</span>
-                <span class="btn-back-mobile">Back</span>
+            <a href="../index.html" class="btn-back">
+                <span class="btn-back-desktop">← Home</span>
+                <span class="btn-back-mobile">←</span>
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Breadcrumbs -->
         <div class="breadcrumbs">
-            <a href="../index.html">Home</a>
-            <span>/</span>
-            <a href="../index.html#guides">Knowledge Base</a>
-            <span>/</span>
-            Memory and Stability
+            <a href="../index.html">Home</a> / <span>Memory and stability</span>
         </div>
 
-        <!-- Guide Header -->
-        <div class="guide-header">
-            <span class="guide-badge">Operating System and Architecture</span>
-            <h1>Memory Optimization, Pagefile, and System Stability</h1>
-            <p class="lead">
-                Unified LPDDR5x memory, static 16 GB pagefile against DirectX crashes, Windows 11 services, EC Reset, and BIOS access.
-            </p>
-            <div class="guide-meta">
-                <div class="guide-meta-item">
-                    <span>Devices:</span>
-                    <strong style="color: var(--text-main);">MSI Claw 8 AI+, Claw 7 AI+, Claw A1M</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Memory:</span>
-                    <strong style="color: var(--text-main);">32 GB LPDDR5x</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Reading Time:</span>
-                    <strong style="color: var(--text-main);">7 minutes</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- Article -->
         <article>
-            <section id="lpddr5x">
-                <h2>1. Unified LPDDR5x Memory</h2>
-                <p>
-                    Intel Core Ultra 200V (Lunar Lake) uses Memory on Package (MoP): LPDDR5x dies (up to 8533 MT/s) sit directly on the processor substrate and share bandwidth dynamically across CPU cores, the Intel Arc GPU, and the NPU.
-                </p>
-            </section>
+            <div class="article-header">
+                <h1>Memory tuning, 16 GB pagefile and stability</h1>
+                <p class="article-meta">Working with unified Lunar Lake memory, disabling BitLocker, and keeping Windows kernel protection enabled.</p>
+            </div>
+            <h2>1. Unified LPDDR5x memory</h2>
+<p>The Core Ultra 7 258V integrates <code>32 GB LPDDR5x-8533</code> on package (MoP). System RAM and GPU memory share the same pool, so every unnecessary Windows background process reduces available memory for games.</p>
 
-            <section id="gpu-memory">
-                <h2>2. GPU Memory Allocation in Windows and Intel Arc</h2>
-                <p>
-                    BIOS offers no UMA Frame Buffer switch: under WDDM, Windows assigns up to 50% of system RAM as <strong>16.0 GB Shared GPU Memory</strong> on a 32 GB device (Intel Graphics Software also exposes <em>Shared GPU Memory Override</em> defaulting to 57% ~18.2 GB). Modern games need no BIOS overrides.
-                </p>
-                <div class="info-box">
-                    Check live allocation in Task Manager (<code>Ctrl + Shift + Esc</code>) → Performance → GPU → Shared GPU Memory (16.0 GB default).
-                </div>
-            </section>
+<h2>2. Shared GPU Memory Override</h2>
+<p>Windows defaults to 50% (16 GB) shared GPU memory, while the Intel Graphics driver on 32 GB Lunar Lake defaults to <code>57%</code> (~18.2 GB). Avoid setting this override below 50%, as Intel documents known stability issues below that threshold.</p>
 
-            <section id="pagefile">
-                <h2>3. Fixed 16 GB Pagefile</h2>
-                <p>
-                    Once graphics workloads claim 8..16 GB, remaining system RAM shrinks. With a System Managed dynamic pagefile, Windows expands the SSD paging file mid-game, causing I/O latency spikes.
-                </p>
-                <div class="warning-box">
-                    <strong>Root Cause of DirectX (DXGI) Crashes:</strong> pagefile expansion stalls the render pipeline past the GPU timeout window, triggering <code>DXGI_ERROR_DEVICE_REMOVED</code>, <code>DXGI_ERROR_DEVICE_HUNG</code>, or <code>Out of Video Memory</code>.
-                </div>
+<h2>3. Static 16 GB pagefile</h2>
+<p>Modern AAA titles allocate large virtual memory pools even with free RAM available. The <code>Memory</code> category in <code>Optimize-Handheld</code> (<code>Standard</code> tier):</p>
+<ul>
+    <li>disables Windows automatic pagefile resizing;</li>
+    <li>sets a fixed <code>16384 MB</code> pagefile (min = max) to prevent resizing stutters;</li>
+    <li>disables <code>ClearPageFileAtShutdown</code>.</li>
+</ul>
 
-                <h3>Static 16384 MB Lock (Manual or Optimize-Handheld)</h3>
-                <div class="info-box" style="margin-bottom: 14px;">
-                    The <strong>Memory</strong> category in <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> locks a static 16 GB (16384 MB) pagefile and disables shutdown zeroing automatically.
-                </div>
-                <p>Manual setup in elevated PowerShell:</p>
-                <pre>Set-CimInstance -Query "Select * from Win32_PageFileSetting where Name like 'C:%'" `
-  -Property @{InitialSize = 16384; MaximumSize = 16384}</pre>
-                <p>Via Windows GUI:</p>
-                <ol>
-                    <li>Press <code>Win + R</code>, run <code>sysdm.cpl</code> → Advanced → Performance (Settings) → Advanced → Virtual memory (Change).</li>
-                    <li>Uncheck automatic management, pick <code>C:</code>, set Initial and Maximum size to <strong>16384</strong>, click <strong>Set</strong> → <strong>OK</strong>, and reboot.</li>
-                </ol>
-                <div class="info-box" style="margin-top: 12px;">
-                    Every 300:500 MB consumed by heavy background apps cuts GPU headroom and triggers paging. See <a href="software-choice.html" style="font-weight: 600; color: var(--accent-cyan);">Software Choice →</a>.
-                </div>
-            </section>
+<h2>4. Memory Integrity (HVCI) stays enabled</h2>
+<div class="callout info">
+    <strong>CarbonLake advantage:</strong> unlike legacy tools built around <code>WinRing0</code>, <code>CarbonLake</code> uses no blocked kernel drivers. Windows 11 25H2 Memory Integrity (HVCI) stays safely turned on.
+</div>
 
-            <section id="hvci-audio">
-                <h2>4. Core Isolation (HVCI), Audio Services, and BitLocker</h2>
-                <ul>
-                    <li><strong>Core Isolation (HVCI):</strong> if tuning apps fail to access MSR/TDP drivers, open Windows Security → Device security → Core isolation details, disable Memory integrity, and reboot.</li>
-                    <li><strong>Background Audio Effects:</strong> the optional <code>VendorAudio</code> category in <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> disables third-party audio services <strong>DTS (<code>DtsApo4Service</code>)</strong> and <strong>MSI intelliGo (<code>IgoAudioService</code>)</strong> (~90 MB RAM and background CPU cycles) while leaving the core Realtek audio driver untouched.</li>
-                    <li><strong>BitLocker Device Encryption:</strong> enabled by default in Windows 11, adding constant SSD and CPU overhead during asset streaming. Disable via option 6 in <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> or Settings → Privacy &amp; security → Device encryption.</li>
-                </ul>
-            </section>
+<h2>5. Disabling BitLocker</h2>
+<p>Automatic C: drive BitLocker encryption adds continuous background CPU and SSD overhead during game asset streaming. Option <code>6. Disable BitLocker</code> in <code>Optimize-Handheld.cmd</code> checks status and starts background decryption without requiring an immediate reboot.</p>
 
-            <section id="emergency-reset">
-                <h2>5. Embedded Controller (EC) Reset and UEFI Access</h2>
-                <div class="warning-box">
-                    <strong>Hardware EC Reset (for freezes or black screens):</strong>
-                    <ol style="margin-left: 20px; margin-top: 6px;">
-                        <li>Hold the power button for <strong>20-30 seconds</strong> until all LEDs and thumbstick rings turn off completely.</li>
-                        <li>The motherboard enters <strong>Shipping Mode</strong>: pressing power on battery will not turn it on.</li>
-                        <li>Plug in the <strong>factory Type-C charger</strong> and press power once to boot normally.</li>
-                    </ol>
-                </div>
-                <h3>Entering BIOS / UEFI:</h3>
-                <ul>
-                    <li><strong>Gamepad shortcut:</strong> while powered off, hold <code>RB + RT</code> and press power (works with Fast Boot disabled in BIOS).</li>
-                    <li><strong>Windows UI:</strong> Settings → System → Recovery → Advanced startup → Restart now → Troubleshoot → Advanced options → UEFI Firmware Settings.</li>
-                    <li><strong>External keyboard:</strong> tap <code>Del</code> or <code>F2</code> during boot.</li>
-                </ul>
-            </section>
-
-            <section id="bios-hidden-menu-warning">
-                <h2>6. Hidden Service BIOS Menu</h2>
-                <pre>Right Ctrl + Right Shift + Left Alt + F2</pre>
-                <div class="note-box" style="border-left-color: var(--accent-red); background: rgba(239, 68, 68, 0.06); margin: 14px 0;">
-                    <ul style="margin-left: 20px; color: var(--text-muted);">
-                        <li><strong>Wired USB keyboard (or 2.4 GHz dongle) only:</strong> Bluetooth keyboards do not operate before Windows boots.</li>
-                        <li><strong>Bootloop risk:</strong> changing hidden memory timings or manual VRAM limits on Lunar Lake brings zero gains and frequently causes unrecoverable bootloops; Intel microcode and the Arc driver manage memory allocation automatically.</li>
-                    </ul>
-                </div>
-            </section>
+<h2>6. EC Reset and UEFI access</h2>
+<ul>
+    <li><strong>EC Reset:</strong> power off completely, unplug the charger, hold the power button for 25..30 seconds, reconnect power, and boot.</li>
+    <li><strong>UEFI/BIOS:</strong> press power and tap <code>Delete</code> (or use <code>RB + RT</code> during power-on on the built-in controller).</li>
+</ul>
         </article>
-
-        <!-- Guide Navigation Grid -->
-        <div class="guide-nav-grid">
-            <a href="software-choice.html" class="guide-nav-card" style="border-color: rgba(168, 85, 247, 0.35);">
-                <div>
-                    <div class="guide-nav-label" style="color: var(--accent-purple);">Management Software</div>
-                    <div class="guide-nav-title">Software Choice: Why ClawTweaks, Not MSI Center M →</div>
-                </div>
-            </a>
-            <a href="power-and-sleep.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Power Guide</div>
-                    <div class="guide-nav-title">← Power, S4 Hibernation, and TDP Configuration (PL1/PL2)</div>
-                </div>
-            </a>
-        </div>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <p>MSI Claw Suite • Memory and Stability Guide • Author: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">MIT License. Verified on MSI Claw 8 AI+ hardware platform.</p>
-            </div>
-            <div>
-                <a href="../index.html" style="color: var(--text-subtle);">Back to Home</a>
-            </div>
+            <div>MSI Claw Suite • Stack: CarbonLake, Optimize-Handheld, OptiClick</div>
+            <div><a href="../index.html">← Back to home</a></div>
         </div>
     </footer>
 
     <script>
+        localStorage.setItem('site_lang', 'en');
         document.querySelectorAll('.lang-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var lang = this.getAttribute('data-lang');
-                if (lang) {
-                    localStorage.setItem('site_lang', lang);
-                }
+                if (lang) localStorage.setItem('site_lang', lang);
             });
         });
     </script>
-
 </body>
 </html>

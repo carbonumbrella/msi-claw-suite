@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Экран и переменная частота VRR на MSI Claw: DisplayID 2.0, LFC и калибровка</title>
-    <meta name="description" content="Подробный технический разбор работы экрана MSI Claw: блоки DisplayID 2.0, динамический диапазон 48-120 Гц, механизм LFC, риски мода на 30 Гц и калибровка ICC.">
+    <title>Экран, VRR (48..120 Гц), LFC и разрешения 16:10 на MSI Claw</title>
+    <meta name="description" content="Настройка VRR 48..120 Гц, LFC, разрешений 1600x1000 и 1536x960 и калибровка 6500K через CarbonLake.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -175,9 +175,9 @@
 
         .guide-badge {
             display: inline-block;
-            background: rgba(0, 210, 255, 0.1);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(0, 210, 255, 0.25);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.25);
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.82rem;
@@ -219,27 +219,44 @@
             padding: 48px 0;
         }
 
-        #lfc-boundary,
         article section {
             margin-bottom: 48px;
             scroll-margin-top: 80px;
         }
 
         h2 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: -0.01em;
             color: var(--text-main);
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         h3 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--text-main);
-            margin: 28px 0 14px;
+            margin: 24px 0 12px;
         }
 
         article p {
@@ -338,40 +355,6 @@
             color: var(--text-muted);
         }
 
-        /* Таблицы */
-        .table-wrap {
-            overflow-x: auto;
-            margin: 24px 0;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--bg-card);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            background: #181e2b;
-            color: var(--text-main);
-            padding: 12px 16px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        td {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-muted);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
         /* Навигация по другим статьям */
         .guide-nav-grid {
             display: grid;
@@ -429,6 +412,16 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
+        }
+
+        .note-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 18px 0;
+            font-size: 0.94rem;
+            color: var(--text-muted);
         }
         .nav-brand {
             display: flex;
@@ -539,14 +532,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Навигация -->
     <header class="site-header">
-                <div class="container nav-container">
+        <div class="container nav-container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo">
                     <span>MSI Claw Suite</span>
-                    <span class="logo-badge">Guide</span>
+                    <span class="logo-badge">Hub</span>
                 </a>
                 <div class="lang-switch">
                     <span class="lang-btn active">RU</span>
@@ -555,227 +546,122 @@
                 </div>
             </div>
             <ul class="nav-links">
-                <li><a href="../index.html#guides">Все статьи</a></li>
-                <li><a href="../index.html#resolutions">Разрешения 16:10</a></li>
-                <li><a href="../index.html#optimize">Очистка ОС</a></li>
-                <li><a href="../index.html#downloads">Загрузки</a></li>
+                <li><a href="setup-guide.html">Установка</a></li>
+                <li><a href="vrr-display.html">VRR</a></li>
+                <li><a href="power-and-sleep.html">Питание</a></li>
+                <li><a href="memory-and-stability.html">Память</a></li>
+                <li><a href="software-choice.html">Софт</a></li>
+                <li><a href="game-tuning.html">Игры</a></li>
             </ul>
-            <a href="../index.html" class="btn-back" aria-label="Назад">
-                <svg class="btn-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span class="btn-back-desktop">На главную</span>
-                <span class="btn-back-mobile">Назад</span>
+            <a href="../index.html" class="btn-back">
+                <span class="btn-back-desktop">← На главную</span>
+                <span class="btn-back-mobile">←</span>
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Хлебные крошки -->
         <div class="breadcrumbs">
-            <a href="../index.html">Главная</a>
-            <span>/</span>
-            <a href="../index.html#guides">База знаний</a>
-            <span>/</span>
-            Экран и переменная частота (VRR)
+            <a href="../index.html">Главная</a> / <span>Экран и VRR</span>
         </div>
 
-        <!-- Заголовок статьи -->
-        <div class="guide-header">
-            <span class="guide-badge">Аппаратная часть: Дисплей</span>
-            <h1>Экран и переменная частота обновления (VRR) на MSI Claw</h1>
-            <p class="lead">
-                Матрица CSW PN8007QB1-2, дескриптор DisplayID 2.0, диапазоны 48..120 Гц и 60..120 Гц, работа LFC и калибровка 6500K.
-            </p>
-            <div class="guide-meta">
-                <div class="guide-meta-item">
-                    <span>Устройства:</span>
-                    <strong style="color: var(--text-main);">MSI Claw 8 AI+, Claw 7 AI+, Claw A1M</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Матрица:</span>
-                    <strong style="color: var(--text-main);">8" IPS 1920x1200 120Hz VRR</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Время чтения:</span>
-                    <strong style="color: var(--text-main);">5 минут</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- Статья -->
         <article>
-            <section id="hardware">
-                <h2>1. Матрица CSW PN8007QB1-2 и DisplayID 2.0</h2>
-                <p>
-                    На MSI Claw 8 AI+ установлена 8" IPS-панель 1920x1200 (16:10, 120 Гц). Диапазон VRR 48..120 Гц прошит в блоке DisplayID 2.0 контроллера панели (TCON) и работает по eDP напрямую, без ограничений устаревшего EDID 1.4 Range Limits.
-                </p>
-            </section>
+            <div class="article-header">
+                <h1>Экран, переменная частота VRR и разрешения 16:10</h1>
+                <p class="article-meta">Как раскрыть штатную матрицу CSW PN8007QB1-2 средствами CarbonLake без правок EEPROM.</p>
+            </div>
+            <h2>1. Матрица CSW PN8007QB1-2 и DisplayID 2.0</h2>
+<p>MSI Claw 8 AI+ оснащён 8-дюймовой IPS-матрицей <code>CSW PN8007QB1-2</code> с родным разрешением <code>1920x1200</code> (16:10) и частотой до <code>120 Гц</code>. На аппаратном уровне контроллер таймингов (TCON) сообщает через DisplayID 2.0 диапазон адаптивной синхронизации <code>48..120 Гц</code>.</p>
 
-            <section id="ranges">
-                <h2>2. Паспортный и активный диапазоны (48..120 Гц против 60..120 Гц)</h2>
-                <p>
-                    Паспорт панели задает 48..120 Гц, однако по умолчанию в Windows 11 и стоковом профиле драйвера Intel активен диапазон 60..120 Гц.
-                </p>
+<h2>2. Активные профили VRR в CarbonLake</h2>
+<p>В штатной конфигурации драйвер Intel ограничивает нижний порог VRR значением <code>60 Гц</code> (профиль <code>COMPATIBLE</code>). Модуль <code>DisplayGraphicsEngine</code> внутри <code>CarbonLake</code> переключает профили напрямую через <code>ControlLib.dll</code>:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Профиль</th>
+            <th>Диапазон VRR</th>
+            <th>Когда использовать</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>EXCELLENT</code></td>
+            <td><code>48..120 Гц</code></td>
+            <td>Основной режим для игр: полноценный VRR с 48 FPS без раннего удвоения кадров.</td>
+        </tr>
+        <tr>
+            <td><code>COMPATIBLE</code></td>
+            <td><code>60..120 Гц</code></td>
+            <td>Заводской режим драйвера Intel по умолчанию.</td>
+        </tr>
+        <tr>
+            <td><code>OFF</code></td>
+            <td><code>120 Гц</code> (фикс.)</td>
+            <td>Если конкретная игра плохо реагирует на адаптивную синхронизацию.</td>
+        </tr>
+    </tbody>
+</table>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Параметр</th>
-                                <th>Паспорт панели</th>
-                                <th>Сток Intel (COMPATIBLE)</th>
-                                <th>Профиль EXCELLENT (ArcSyncSwitch)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Частота VRR</strong></td>
-                                <td>48..120 Гц</td>
-                                <td>60..120 Гц</td>
-                                <td>48..120 Гц + LFC (ниже 48 FPS)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Источник</strong></td>
-                                <td>DisplayID 2.0 (TCON)</td>
-                                <td>Драйвер Intel Arc + Windows DRR</td>
-                                <td>ControlLib.dll (нативный 1x VRR)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Поведение</strong></td>
-                                <td>Предел матрицы</td>
-                                <td>Без мерцания на рабочем столе; ранний вход в LFC ниже 60 FPS</td>
-                                <td>Плавный вывод без скачков на 48..60 FPS в играх</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+<h2>3. LFC и потолок 116 FPS</h2>
+<ul>
+    <li><strong>LFC (Low Framerate Compensation):</strong> переключается в <code>CarbonLake</code> независимо от профиля VRR через <code>D3DKMTEscape</code>. При падении FPS ниже нижнего порога драйвер дублирует или утраивает циклы обновления, сохраняя плавность (например, 35 FPS отображаются на 70 Гц).</li>
+    <li><strong>Верхний предел VRR:</strong> на экране 120 Гц оптимально ограничивать частоту кадров на <code>116</code> или <code>117 FPS</code>. Это удерживает игру внутри окна VRR и не даёт V-Sync добавлять задержку на верхней границе.</li>
+    <li><strong>Внимание к оверлеям:</strong> активные сторонние оверлеи статистики (FPS HUD, RTSS) способны нарушать плавность кадра около 60 FPS. В <code>CarbonLake</code> предусмотрен лёгкий встроенный OSD без RTSS.</li>
+</ul>
 
-                <ul>
-                    <li>
-                        <strong>Защита от мерцания в 2D:</strong> При падении частоты до 48 Гц на статичном белом фоне субпиксели IPS теряют заряд и слегка пульсируют, поэтому на рабочем столе драйвер держит нижнюю планку 60 Гц.
-                    </li>
-                    <li>
-                        <strong>Windows 11 DRR:</strong> На рабочем столе ОС экономит заряд на 60 Гц в покое и поднимает частоту до 120 Гц при движении курсора, скролле и анимациях.
-                    </li>
-                    <li>
-                        <strong>Снятие порога 60 Гц в играх:</strong> Стоковый профиль драйвера <code>COMPATIBLE</code> не опускает 1x VRR ниже 60 Гц даже в играх. Аппаратные 48..120 Гц включаются при переходе в профиль <code>EXCELLENT</code> через <a href="../index.html#apps">ArcSyncSwitch</a>.
-                    </li>
-                </ul>
-            </section>
+<h2>4. Разрешения 16:10 (1600x1000 и 1536x960)</h2>
+<p>На вкладке <strong>Экран</strong> в <code>CarbonLake</code> доступны три согласованных режима 16:10 без чёрных полос и искажения пропорций:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Разрешение</th>
+            <th>Масштаб к 1200p</th>
+            <th>Снижение нагрузки GPU</th>
+            <th>Назначение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>1920x1200</code></td>
+            <td><code>1.00x</code></td>
+            <td>0%</td>
+            <td>Рабочий стол, лёгкие игры и инди.</td>
+        </tr>
+        <tr>
+            <td><code>1600x1000</code></td>
+            <td><code>1.20x</code></td>
+            <td>~30.5%</td>
+            <td>Компромисс между резкостью 1200p и производительностью.</td>
+        </tr>
+        <tr>
+            <td><code>1536x960</code></td>
+            <td><code>1.25x</code> (80%)</td>
+            <td>~36%</td>
+            <td>Тяжёлые AAA-игры в паре с XeSS или FSR.</td>
+        </tr>
+    </tbody>
+</table>
+<p>В скрипте <code>Optimize-Handheld</code> для корректной работы пониженных разрешений выставляется масштабирование GPU <code>Maintain Aspect Ratio</code>.</p>
 
-            <section id="why-not-30hz">
-                <h2>3. Работа LFC и почему нельзя опускать VRR до 30 Гц</h2>
-                <p>
-                    Попытки занизить нижнюю границу VRR через CRU до 30 или 36 Гц ломают LFC и вызывают стробоскопическое мерцание матрицы.
-                </p>
-
-                <h3>Механизм LFC (Low Framerate Compensation)</h3>
-                <p>
-                    Компенсация низкой частоты кадров работает корректно, только если диапазон кратен не менее чем 2x:
-                </p>
-                <pre>Коэффициент LFC = Максимум / Минимум &gt;= 2.0  |  120 Гц / 48 Гц = 2.5x</pre>
-                <p>
-                    Ниже 48 FPS (при активном профиле 48..120 Гц) драйвер дублирует или утраивает циклы вывода: 35 FPS идут на 70 Гц (2x), 30 FPS на 60 Гц (2x) или 90 Гц (3x), 40 FPS на 80 Гц (2x).
-                </p>
-
-                <div class="info-box" id="lfc-boundary">
-                    <strong>Границы VRR, потолок 116 FPS и устранение микролага:</strong>
-                    <p style="margin-top: 6px;">
-                        <strong>Верхний предел (116..117 FPS):</strong> На 120.0 FPS VRR отключается, вызывая разрыв (без V-Sync) или буферную задержку (с V-Sync). Лимит 116 FPS оставляет ~0.3 мс запаса до 120 Гц и удерживает кадр внутри VRR с минимальным инпут-лагом.
-                    </p>
-                    <p style="margin-top: 6px;">
-                        <strong>Проблема стока (COMPATIBLE) и решение ArcSyncSwitch:</strong> В заводском профиле драйвера Intel (<code>COMPATIBLE</code>) порог 1x VRR зафиксирован на 60 Гц, из-за чего LFC срабатывает уже ниже ~60 FPS и создает рывки в переходной зоне. Утилита <a href="../index.html#apps">ArcSyncSwitch</a> через системную библиотеку <code>ControlLib.dll</code> активирует профиль <code>EXCELLENT</code> (48..120 Гц): LFC сдвигается на 48 Гц, лимиты 50..60 FPS работают плавно без перескока множителя, кастомные разрешения 16:10 сохраняются, а задача планировщика восстанавливает профиль при входе в Windows.
-                    </p>
-                    <p style="margin-top: 6px;">
-                        <strong>Оверлеи статистики:</strong> При профиле 48..120 Гц оверлей телеметрии/FPS поверх окна игры способен нарушать ровный вывод на 60 FPS. При подергиваниях отключите оверлей и проверьте без него.
-                    </p>
-                </div>
-
-                <div class="warning-box">
-                    <strong>Последствия ручного снижения границы до 30 Гц (CRU):</strong>
-                    <ul>
-                        <li><strong>Мерцание кристаллов:</strong> при 30 Гц (~33 мс на кадр) ячейки IPS теряют заряд к концу кадра, возникает видимая пульсация.</li>
-                        <li><strong>Срыв LFC:</strong> кратность 4.0x (30..120 Гц) сбивает выбор 2x/3x/4x в драйвере, вызывая неравномерный фреймтайм.</li>
-                        <li><strong>Погасание экрана:</strong> ниже паспортных 48 Гц контроллер TCON теряет фазу Pixel Clock и гасит матрицу на 1-2 секунды.</li>
-                    </ul>
-                </div>
-
-                <h3>120 Гц с VRR против фиксированных 48 Гц</h3>
-                <ul>
-                    <li><strong>120 Гц + VRR:</strong> для игр с плавающим FPS и просадками ниже 48 FPS (LFC дублирует кадры без разрывов).</li>
-                    <li><strong>48 Гц + V-Sync:</strong> для максимальной автономности при стабильных 48 FPS. Минимальная частота контроллера eDP снижает расход батареи и удерживает ГПУ на 48 кадрах.</li>
-                </ul>
-            </section>
-
-            <section id="resolutions-vrr">
-                <h2>4. Разрешения 1600x1000 и 1536x960 без потери VRR</h2>
-                <p>
-                    <code>handheld-resolution-pack</code> добавляет 1600x1000 (1.20x) и 1536x960 (1.25x) через ключи реестра <code>EDID_OVERRIDE</code>, не затрагивая блок DisplayID 2.0 и тайминги TCON 48..120 Гц.
-                </p>
-                <p>
-                    В <strong>Intel Graphics Command Center</strong> («Дисплей») задайте: <strong>Scaling Mode</strong>: <code>GPU Scaling</code>; <strong>Scaling Method</strong>: <code>Preserve Aspect Ratio</code> (сохраняет формат 16:10 без растяжения).
-                </p>
-                <div class="info-box" style="margin-top: 12px;">
-                    Кастомные разрешения со скалером видеоадаптера отлично подходят для игр без генерации кадров, либо в связке с FSR FG, если нужно удержать плавность при сильной нехватке мощности (хотя картинка потеряет в четкости). Но при включении XeSS FG оставляйте родное разрешение 1920x1200 во избежание задержки ввода и микролагов. Подробнее смотрите в гайде <a href="game-tuning.html#native-frame-gen" style="font-weight: 700; color: var(--accent-cyan);">Настройка игр: нативная генерация кадров →</a>.
-                </div>
-            </section>
-
-            <section id="calibration-icc">
-                <h2>5. Цветовой профиль 6500K (опционально)</h2>
-                <p>
-                    Заводская точка белого на MSI Claw 8 AI+ холодная: ~7852K по замерам <a href="https://www.notebookcheck.net/MSI-Claw-8-AI-review-The-best-gaming-handheld-thanks-to-Intel-Lunar-Lake.974004.0.html" target="_blank">Notebookcheck</a>. Профиль с сайта приводит экран к стандарту sRGB 6500K (D65).
-                </p>
-                <ol>
-                    <li>Скачайте <a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm" style="font-weight: 600;">PN8007QB1_2_cal.icm (26 КБ)</a>.</li>
-                    <li>Откройте <code>colorcpl.exe</code>, выберите встроенный дисплей и включите «Использовать мои параметры для этого устройства».</li>
-                    <li>Нажмите «Добавить», укажите файл <code>.icm</code> и выберите «Сделать профилем по умолчанию».</li>
-                </ol>
-                <p>
-                    В оконных и безрамочных играх Windows 11 профиль удерживает системная задача <code>Calibration Loader</code> без сторонних утилит.
-                </p>
-            </section>
+<h2>5. Цветовой профиль 6500K (опционально)</h2>
+<p>Заводская точка белого матрицы составляет около <code>7852K</code> (заметный уход в холодный синий). Вы можете скачать готовый профиль <a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">PN8007QB1_2_cal.icm (26 КБ)</a> (по измерениям Notebookcheck, цель 6500K sRGB) и загрузить его через стандартное «Управление цветом» Windows без дополнительных утилит.</p>
         </article>
-
-        <!-- Навигация по другим статьям -->
-        <div class="guide-nav-grid">
-            <a href="game-tuning.html" class="guide-nav-card" style="border-color: rgba(0, 210, 255, 0.35);">
-                <div>
-                    <div class="guide-nav-label" style="color: var(--accent-cyan);">Игровая оптимизация</div>
-                    <div class="guide-nav-title">Настройка игр, апскейлинг и максимальный FPS →</div>
-                </div>
-            </a>
-            <a href="power-and-sleep.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Следующее руководство</div>
-                    <div class="guide-nav-title">Питание, спящий режим S4 и настройка TDP (PL1/PL2) →</div>
-                </div>
-            </a>
-        </div>
     </main>
 
-    <!-- Подвал -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <p>MSI Claw Suite • Руководство по дисплею • Автор: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">Лицензия MIT. Проверено на аппаратной платформе MSI Claw 8 AI+.</p>
-            </div>
-            <div>
-                <a href="../index.html" style="color: var(--text-subtle);">На главную страницу</a>
-            </div>
+            <div>MSI Claw Suite • Стек: CarbonLake, Optimize-Handheld, OptiClick</div>
+            <div><a href="../index.html">← Вернуться на главную</a></div>
         </div>
     </footer>
-
 
     <script>
         document.querySelectorAll('.lang-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var lang = this.getAttribute('data-lang');
-                if (lang) {
-                    localStorage.setItem('site_lang', lang);
-                }
+                if (lang) localStorage.setItem('site_lang', lang);
             });
         });
     </script>
-
 </body>
 </html>

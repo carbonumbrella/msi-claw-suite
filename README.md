@@ -1,31 +1,26 @@
 [English](README.md) | [Русский](README_RU.md)
 
-> **[Open Live Portal](https://carbonumbrella.github.io/msi-claw-suite/en/)** | **[Русская версия портала](https://carbonumbrella.github.io/msi-claw-suite/)**
+> **[Open Online Portal](https://carbonumbrella.github.io/msi-claw-suite/)** | **[Русская версия](https://carbonumbrella.github.io/msi-claw-suite/)**
 
 # MSI Claw Suite
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://carbonumbrella.github.io/msi-claw-suite/en/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://carbonumbrella.github.io/msi-claw-suite/)
 
-Technical knowledge base, calibration portal, and open-source utility ecosystem for MSI Claw handheld gaming PCs (MSI Claw 8 AI+, Claw 7 AI+, and Claw A1M).
+Documentation portal and focused guide hub for **MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)**.
 
-## Core Capabilities
+The stack is streamlined to two in-house projects and one third-party tool:
 
-- **16:10 Custom Resolutions:** Calibrated intermediate resolutions (1600x1000 at 1.20x and 1536x960 at 1.25x / 80%) designed for temporal upscalers (XeSS, FSR, TAAU) while preserving native DisplayID 2.0 VRR (48 to 120 Hz).
-- **Windows 11 OS Cleanup:** Reclaiming system RAM for the Intel Arc shared video buffer (reducing background Windows footprint from >5.7 GB to 3.5 GB), removing 28 local AI packages, and mapping Modern Standby to S4 hibernation.
-- **Hardware Ecosystem Utilities:**
-  - **SaySo:** Local voice dictation and agent execution running on Intel Lunar Lake NPU via OpenVINO.
-  - **ClawAmbilight:** Real-time analog stick Ambilight rendered on GPU with near-zero CPU overhead.
-  - **kbdhaptic:** Keyboard haptic feedback engine and screen auto-rotation fix.
+- **CarbonLake** (source `0.9.0.1`, public release in preparation): modular `.NET 10` background service, native Xbox Game Bar widget, and built-in borderless OSD (TDP, fan curve >75%, charge limit, VRR 48..120 / LFC, 16:10 resolutions, Intel IGCL, Ambilight, MSI button, keyboard haptics).
+- **Optimize-Handheld**: safe Windows 10/11 cleanup and baseline tuning script (16 GB static pagefile, GPU Maintain Aspect Ratio, BitLocker disable, Check savings, optional WindowsWorkload / DSA / audio). Does not switch S0/S4 automatically.
+- **OptiClick** (only third-party tool): one-click `OptiScaler` automation for native Intel `XeSS` and `XeFG`.
 
-## Project Links and Releases
+> **Sleep recommendation:** use **Hibernation (S4)** instead of `S0 Modern Standby`. The Intel graphics driver does not reliably keep running games stable in S0 sleep.
 
-- **Online Portal:** [https://carbonumbrella.github.io/msi-claw-suite/en/](https://carbonumbrella.github.io/msi-claw-suite/en/)
-- **[MSI Claw Resolution Pack](https://github.com/carbonumbrella/handheld-resolution-pack):** [Direct Download (ZIP)](https://github.com/carbonumbrella/handheld-resolution-pack/releases/latest/download/Claw_Resolution_1536x960_Pack.zip) | [Releases](https://github.com/carbonumbrella/handheld-resolution-pack/releases/latest)
-- **[Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld):** [Direct Download (ZIP)](https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip) | [Releases](https://github.com/carbonumbrella/optimize-handheld/releases/latest)
-- **[SaySo Voice Assistant](https://github.com/carbonumbrella/sayso):** [Direct Download (EXE)](https://github.com/carbonumbrella/sayso/releases/download/v0.3.17/SaySo-Setup-0.3.17.exe) | [Releases](https://github.com/carbonumbrella/sayso/releases)
-- **[ClawAmbilight](https://github.com/carbonumbrella/claw-ambilight):** [Direct Download (EXE)](https://github.com/carbonumbrella/claw-ambilight/releases/download/v0.9.9/ClawAmbilight-Setup-0.9.9.0.exe) | [Releases](https://github.com/carbonumbrella/claw-ambilight/releases)
-- **[kbdhaptic](https://github.com/carbonumbrella/kbdhaptic):** [Direct Download (ZIP)](https://github.com/carbonumbrella/kbdhaptic/releases/download/v0.9.3/kbdhaptic-0.9.3.zip) | [Releases](https://github.com/carbonumbrella/kbdhaptic/releases)
-- **Third-Party Integration:** [ClawTweaks](https://github.com/enterTheVoidCode/ClawTweaks) (Xbox Game Bar widget and FSE launcher)
+## Links
+
+- Portal: [https://carbonumbrella.github.io/msi-claw-suite/](https://carbonumbrella.github.io/msi-claw-suite/)
+- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld) ([HandheldTune.zip](https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip))
+- Third-party utility: [OptiClick](https://github.com/onehoon/OptiClick)
 
 ## License
 

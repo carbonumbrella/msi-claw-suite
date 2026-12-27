@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Память GPU, файл подкачки и стабильность системы на MSI Claw</title>
-    <meta name="description" content="Анализ памяти MSI Claw: архитектура LPDDR5x, распределение памяти Intel Arc в Windows, фиксация 16 ГБ pagefile для защиты от DXGI вылетов и изоляция ядра.">
+    <title>Память GPU, pagefile 16 ГБ, BitLocker и стабильность на MSI Claw</title>
+    <meta name="description" content="Как устроена объединённая память LPDDR5x на MSI Claw 8 AI+, настройка pagefile 16 ГБ, BitLocker и почему HVCI можно оставить включённой.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -175,9 +175,9 @@
 
         .guide-badge {
             display: inline-block;
-            background: rgba(168, 85, 247, 0.1);
-            color: var(--accent-purple);
-            border: 1px solid rgba(168, 85, 247, 0.25);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.25);
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.82rem;
@@ -225,20 +225,38 @@
         }
 
         h2 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: -0.01em;
             color: var(--text-main);
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         h3 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--text-main);
-            margin: 28px 0 14px;
+            margin: 24px 0 12px;
         }
 
         article p {
@@ -335,40 +353,6 @@
             margin-bottom: 0;
             font-size: 0.92rem;
             color: var(--text-muted);
-        }
-
-        /* Таблицы */
-        .table-wrap {
-            overflow-x: auto;
-            margin: 24px 0;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--bg-card);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            background: #181e2b;
-            color: var(--text-main);
-            padding: 12px 16px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        td {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-muted);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
         }
 
         /* Навигация по другим статьям */
@@ -548,14 +532,12 @@
     </style>
 </head>
 <body>
-
-    <!-- Навигация -->
     <header class="site-header">
-                <div class="container nav-container">
+        <div class="container nav-container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo">
                     <span>MSI Claw Suite</span>
-                    <span class="logo-badge">Guide</span>
+                    <span class="logo-badge">Hub</span>
                 </a>
                 <div class="lang-switch">
                     <span class="lang-btn active">RU</span>
@@ -564,177 +546,74 @@
                 </div>
             </div>
             <ul class="nav-links">
-                <li><a href="../index.html#guides">Все статьи</a></li>
-                <li><a href="../index.html#resolutions">Разрешения 16:10</a></li>
-                <li><a href="../index.html#optimize">Очистка ОС</a></li>
-                <li><a href="../index.html#downloads">Загрузки</a></li>
+                <li><a href="setup-guide.html">Установка</a></li>
+                <li><a href="vrr-display.html">VRR</a></li>
+                <li><a href="power-and-sleep.html">Питание</a></li>
+                <li><a href="memory-and-stability.html">Память</a></li>
+                <li><a href="software-choice.html">Софт</a></li>
+                <li><a href="game-tuning.html">Игры</a></li>
             </ul>
-            <a href="../index.html" class="btn-back" aria-label="Назад">
-                <svg class="btn-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span class="btn-back-desktop">На главную</span>
-                <span class="btn-back-mobile">Назад</span>
+            <a href="../index.html" class="btn-back">
+                <span class="btn-back-desktop">← На главную</span>
+                <span class="btn-back-mobile">←</span>
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Хлебные крошки -->
         <div class="breadcrumbs">
-            <a href="../index.html">Главная</a>
-            <span>/</span>
-            <a href="../index.html#guides">База знаний</a>
-            <span>/</span>
-            Память и стабильность
+            <a href="../index.html">Главная</a> / <span>Память и стабильность</span>
         </div>
 
-        <!-- Заголовок статьи -->
-        <div class="guide-header">
-            <span class="guide-badge">Операционная система и архитектура</span>
-            <h1>Оптимизация памяти, файл подкачки и стабильность системы</h1>
-            <p class="lead">
-                Архитектура LPDDR5x, статический pagefile 16 ГБ против вылетов DirectX, службы Windows 11, EC Reset и BIOS.
-            </p>
-            <div class="guide-meta">
-                <div class="guide-meta-item">
-                    <span>Устройства:</span>
-                    <strong style="color: var(--text-main);">MSI Claw 8 AI+, Claw 7 AI+, Claw A1M</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Память:</span>
-                    <strong style="color: var(--text-main);">32 ГБ LPDDR5x</strong>
-                </div>
-                <div class="guide-meta-item">
-                    <span>Время чтения:</span>
-                    <strong style="color: var(--text-main);">7 минут</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- Статья -->
         <article>
-            <section id="lpddr5x">
-                <h2>1. Объединенная память LPDDR5x</h2>
-                <p>
-                    Процессор Intel Core Ultra 200V (Lunar Lake) использует архитектуру Memory on Package (MoP): память LPDDR5x (до 8533 МТ/с) распаяна на подложке и динамически разделяется между CPU, ГПУ Intel Arc и NPU.
-                </p>
-            </section>
+            <div class="article-header">
+                <h1>Оптимизация памяти, pagefile 16 ГБ и стабильность</h1>
+                <p class="article-meta">Работа с объединённой памятью Lunar Lake, отключение BitLocker и безопасная эксплуатация без WinRing0.</p>
+            </div>
+            <h2>1. Объединённая память LPDDR5x</h2>
+<p>В Core Ultra 7 258V установлено <code>32 ГБ LPDDR5x-8533</code> прямо на подложке процессора (MoP). ОЗУ и видеопамять делят один физический пул, поэтому любой лишний фоновый процесс Windows напрямую отнимает память у игры и GPU.</p>
 
-            <section id="gpu-memory">
-                <h2>2. Память GPU в Windows и драйвере Intel Arc</h2>
-                <p>
-                    Переключателя UMA Frame Buffer в BIOS нет: по стандарту WDDM система выделяет до 50% ОЗУ под видеопамять (<strong>16,0 ГБ Shared GPU Memory</strong> на 32 ГБ консоли; в Intel Graphics Software также доступен ползунок <em>Shared GPU Memory Override</em> с базовым пределом 57% ~18,2 ГБ). Этого хватает любым играм без правки BIOS.
-                </p>
-                <div class="info-box">
-                    Проверить фактический пул: «Диспетчер задач» (<code>Ctrl + Shift + Esc</code>) → «Производительность» → «Графический процессор» → строка «Общая память GPU» (16,0 ГБ по умолчанию).
-                </div>
-            </section>
+<h2>2. Лимит Shared GPU Memory</h2>
+<p>По умолчанию в Windows доступно 50% ОЗУ под GPU (16 ГБ), а драйвер Intel Graphics на 32-гигабайтной Lunar Lake повышает базовый лимит <code>Shared GPU Memory Override</code> до <code>57%</code> (~18.2 ГБ). Не опускайте этот порог ниже 50%: Intel отмечает проблемы стабильности на значениях ниже половины объёма.</p>
 
-            <section id="pagefile">
-                <h2>3. Фиксированный файл подкачки 16 ГБ</h2>
-                <p>
-                    Когда видеоядро занимает 8..16 ГБ, остаток ОЗУ под ОС сокращается. При динамическом pagefile («По выбору системы») Windows расширяет файл на SSD прямо в игре, вызывая всплеск задержек I/O.
-                </p>
-                <div class="warning-box">
-                    <strong>Причина вылетов DirectX (DXGI):</strong> во время расширения pagefile драйвер ГПУ не укладывается в таймаут и выдает <code>DXGI_ERROR_DEVICE_REMOVED</code>, <code>DXGI_ERROR_DEVICE_HUNG</code> или <code>Out of Video Memory</code>.
-                </div>
+<h2>3. Фиксированный файл подкачки 16 ГБ</h2>
+<p>Некоторые современные игры требуют большой виртуальный адресный пул даже при наличии свободной ОЗУ. Категория <code>Memory</code> в <code>Optimize-Handheld</code> (уровень <code>Standard</code>):</p>
+<ul>
+    <li>отключает автоматическое управление размером файла подкачки Windows;</li>
+    <li>задаёт фиксированный <code>pagefile</code> размером <code>16384 МБ</code> (минимум и максимум одинаковы), устраняя статтеры от его расширения на лету;</li>
+    <li>отключает очистку файла подкачки при выключении (<code>ClearPageFileAtShutdown = 0</code>).</li>
+</ul>
 
-                <h3>Фиксация 16384 МБ (вручную или через Optimize-Handheld)</h3>
-                <div class="info-box" style="margin-bottom: 14px;">
-                    Категория <strong>Memory</strong> в <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> автоматически фиксирует 16 ГБ (16384 МБ) и отключает очистку файла при выключении.
-                </div>
-                <p>Вручную через PowerShell от имени администратора:</p>
-                <pre>Set-CimInstance -Query "Select * from Win32_PageFileSetting where Name like 'C:%'" `
-  -Property @{InitialSize = 16384; MaximumSize = 16384}</pre>
-                <p>Через интерфейс Windows:</p>
-                <ol>
-                    <li>Нажмите <code>Win + R</code>, введите <code>sysdm.cpl</code> → «Дополнительно» → «Быстродействие» («Параметры») → «Дополнительно» → «Виртуальная память» («Изменить»).</li>
-                    <li>Снимите галочку автовыбора, выберите диск <code>C:</code>, задайте исходный и максимальный размер <strong>16384</strong>, нажмите <strong>Задать</strong> → <strong>ОК</strong> и перезагрузите консоль.</li>
-                </ol>
-                <div class="info-box" style="margin-top: 12px;">
-                    Каждые 300:500 МБ фонового ПО отнимают память у ГПУ и ускоряют свопинг. Сравнение утилит: <a href="software-choice.html" style="font-weight: 600; color: var(--accent-cyan);">Выбор софта →</a>.
-                </div>
-            </section>
+<h2>4. Безопасность ядра (HVCI) больше не мешает</h2>
+<div class="callout info">
+    <strong>Преимущество CarbonLake:</strong> в отличие от старых утилит на базе драйвера <code>WinRing0</code>, <code>CarbonLake</code> не использует заблокированные драйверы ядра. «Целостность памяти» (HVCI) в Windows 11 25H2 остаётся включённой.
+</div>
 
-            <section id="hvci-audio">
-                <h2>4. Изоляция ядра (HVCI), аудиослужбы и BitLocker</h2>
-                <ul>
-                    <li><strong>Изоляция ядра (HVCI):</strong> при ошибках доступа утилит к драйверам MSR/TDP откройте «Безопасность Windows» → «Безопасность устройства» → «Сведения об изоляции ядра», выключите «Целостность памяти» и перезагрузите консоль.</li>
-                    <li><strong>Фоновые аудиослужбы:</strong> опциональная категория <code>VendorAudio</code> в <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> отключает сторонние службы обработки звука <strong>DTS (<code>DtsApo4Service</code>)</strong> и <strong>MSI intelliGo (<code>IgoAudioService</code>)</strong> (~90 МБ ОЗУ и фоновые циклы ЦП), не затрагивая базовый аудиодрайвер Realtek.</li>
-                    <li><strong>Шифрование устройства (BitLocker):</strong> включенное по умолчанию шифрование грузит ЦП и контроллер SSD при подгрузке ассетов. Отключите через опцию 6 в <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank">Optimize-Handheld</a> или в «Параметры» → «Конфиденциальность и безопасность» → «Шифрование устройства».</li>
-                </ul>
-            </section>
+<h2>5. Отключение BitLocker</h2>
+<p>Автоматическое шифрование диска C: в Windows 11 создаёт постоянную фоновую нагрузку на процессор и SSD при потоковой подгрузке текстур. Пункт <code>6. Disable BitLocker</code> в <code>Optimize-Handheld.cmd</code> проверяет статус шифрования и запускает фоновую расшифровку без обязательной перезагрузки.</p>
 
-            <section id="emergency-reset">
-                <h2>5. Сброс контроллера питания (EC Reset) и вход в UEFI</h2>
-                <div class="warning-box">
-                    <strong>Аппаратный EC Reset (при зависании или черном экране):</strong>
-                    <ol style="margin-left: 20px; margin-top: 6px;">
-                        <li>Удерживайте кнопку питания <strong>20-30 секунд</strong> до полного погасания всех индикаторов и подсветки стиков.</li>
-                        <li>Плата перейдет в режим защиты <strong>Shipping Mode</strong>: без зарядки консоль не включится.</li>
-                        <li>Подключите <strong>штатный блок питания Type-C</strong> и нажмите кнопку питания один раз.</li>
-                    </ol>
-                </div>
-                <h3>Вход в BIOS / UEFI:</h3>
-                <ul>
-                    <li><strong>Кнопками геймпада:</strong> на выключенной консоли зажмите <code>RB + RT</code> и нажмите питание (работает при отключенном Fast Boot в BIOS).</li>
-                    <li><strong>Через Windows:</strong> «Параметры» → «Система» → «Восстановление» → «Расширенный запуск» → «Перезагрузить сейчас» → «Поиск и устранение неисправностей» → «Дополнительные параметры» → «Параметры встроенного ПО UEFI».</li>
-                    <li><strong>С внешней клавиатуры:</strong> нажимайте <code>Del</code> или <code>F2</code> при старте.</li>
-                </ul>
-            </section>
-
-            <section id="bios-hidden-menu-warning">
-                <h2>6. Скрытое сервисное меню BIOS</h2>
-                <pre>Right Ctrl + Right Shift + Left Alt + F2</pre>
-                <div class="note-box" style="border-left-color: var(--accent-red); background: rgba(239, 68, 68, 0.06); margin: 14px 0;">
-                    <ul style="margin-left: 20px; color: var(--text-muted);">
-                        <li><strong>Только проводная USB-клавиатура (или 2.4 ГГц донгл):</strong> Bluetooth-клавиатуры до загрузки Windows не работают.</li>
-                        <li><strong>Риск бутлупа:</strong> правка таймингов памяти и VRAM в скрытом меню на Lunar Lake не дает прироста и часто вызывает циклический bootloop; памятью управляeт микрокод Intel и драйвер Arc.</li>
-                    </ul>
-                </div>
-            </section>
+<h2>6. Аппаратный сброс EC Reset и BIOS</h2>
+<ul>
+    <li><strong>EC Reset</strong> (если контроллер питания или вентиляторы ведут себя нештатно): полностью выключите консоль, отключите зарядку, удерживайте кнопку питания около 25..30 секунд, затем подключите питание и включите устройство.</li>
+    <li><strong>Вход в UEFI/BIOS:</strong> нажмите кнопку питания и сразу нажимайте <code>Delete</code> (или используйте сочетание <code>RB + RT</code> в момент включения на встроенном контроллере).</li>
+</ul>
         </article>
-
-        <!-- Навигация по другим статьям -->
-        <div class="guide-nav-grid">
-            <a href="software-choice.html" class="guide-nav-card" style="border-color: rgba(168, 85, 247, 0.35);">
-                <div>
-                    <div class="guide-nav-label" style="color: var(--accent-purple);">Управляющий софт</div>
-                    <div class="guide-nav-title">Выбор софта: почему ClawTweaks, а не MSI Center M →</div>
-                </div>
-            </a>
-            <a href="power-and-sleep.html" class="guide-nav-card">
-                <div>
-                    <div class="guide-nav-label">Руководство по питанию</div>
-                    <div class="guide-nav-title">← Питание, спящий режим S4 и настройка TDP (PL1/PL2)</div>
-                </div>
-            </a>
-        </div>
     </main>
 
-    <!-- Подвал -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <p>MSI Claw Suite • Руководство по памяти и стабильности • Автор: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">Лицензия MIT. Проверено на аппаратной платформе MSI Claw 8 AI+.</p>
-            </div>
-            <div>
-                <a href="../index.html" style="color: var(--text-subtle);">На главную страницу</a>
-            </div>
+            <div>MSI Claw Suite • Стек: CarbonLake, Optimize-Handheld, OptiClick</div>
+            <div><a href="../index.html">← Вернуться на главную</a></div>
         </div>
     </footer>
-
 
     <script>
         document.querySelectorAll('.lang-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var lang = this.getAttribute('data-lang');
-                if (lang) {
-                    localStorage.setItem('site_lang', lang);
-                }
+                if (lang) localStorage.setItem('site_lang', lang);
             });
         });
     </script>
-
 </body>
 </html>

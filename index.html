@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MSI Claw Suite: Руководство и набор утилит для портативных консолей</title>
-    <meta name="description" content="Комплект оптимизаций и специализированных утилит для MSI Claw 8 AI+, Claw 7 и A1M: кастомные разрешения 16:10, экономия памяти, экранная подсветка стиков и локальный ИИ.">
+    <title>MSI Claw Suite: CarbonLake, Optimize-Handheld и OptiClick</title>
+    <meta name="description" content="Актуальный стек для MSI Claw 8 AI+ (Lunar Lake): единый центр управления CarbonLake, скрипт очистки Windows Optimize-Handheld и сторонняя утилита OptiClick для XeSS/XeFG.">
     <style>
         :root {
             --bg-main: #0b0e14;
@@ -995,10 +995,55 @@
             }
         }
     </style>
+    <style>
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .feature-item {
+            background: rgba(11, 14, 20, 0.55);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .feature-item strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.92rem;
+        }
+        .hibernate-alert {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 24px;
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }
+        .hibernate-alert strong {
+            color: #fbbf24;
+        }
+        @media (max-width: 768px) {
+            .stack-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
 </head>
 <body>
 
-    <!-- Навигация -->
     <header>
         <div class="container nav-container">
             <div class="nav-brand">
@@ -1016,274 +1061,150 @@
                 <span>GitHub <span class="gh-handle">@carbonumbrella</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="#guides">База знаний</a></li>
-                <li><a href="#resolutions">Разрешения 16:10</a></li>
-                <li><a href="#optimize">Очистка ОС</a></li>
-                <li><a href="#apps">Утилиты</a></li>
+                <li><a href="#carbonlake">CarbonLake</a></li>
+                <li><a href="#optimize">Optimize-Handheld</a></li>
+                <li><a href="#opticlick">OptiClick</a></li>
+                <li><a href="#guides">Мануалы</a></li>
                 <li><a href="#calibration">Калибровка</a></li>
             </ul>
         </div>
     </header>
 
-    <!-- Главный экран -->
     <section class="hero">
         <div class="container">
-            <span class="badge-pill">Комплект оптимизаций для MSI Claw (Intel Lunar Lake, Meteor Lake)</span>
-            <h1>Оптимизация и утилиты для MSI Claw</h1>
+            <span class="badge-pill">Минималистичный стек для MSI Claw 8 AI+ (A2VM / Intel Lunar Lake)</span>
+            <h1>CarbonLake и Optimize-Handheld</h1>
             <p>
-                Руководства, скрипты тонкой настройки Windows 11, разрешения 16:10 для апскейлинга,
-                освобождение RAM под GPU и открытые утилиты, улучшающие взаимодействие с системой и играми.
+                Вся настройка консоли сведена к двум собственным проектам: единой системе управления
+                <strong>CarbonLake</strong> и скрипту очистки Windows <strong>Optimize-Handheld</strong>.
+                Из стороннего софта в стеке остаётся только <strong>OptiClick</strong> для XeSS и XeFG.
             </p>
 
             <div class="hero-actions">
                 <a href="guides/setup-guide.html" class="btn btn-primary">Установка с нуля →</a>
-                <a href="#guides" class="btn btn-secondary">База знаний</a>
-                <a href="#apps" class="btn btn-secondary">Утилиты</a>
-                <a href="#resolutions" class="btn btn-secondary">Разрешения 16:10</a>
-                <a href="#optimize" class="btn btn-secondary">Очистка ОС</a>
+                <a href="#carbonlake" class="btn btn-secondary">CarbonLake</a>
+                <a href="#optimize" class="btn btn-secondary">Optimize-Handheld</a>
+                <a href="#guides" class="btn btn-secondary">Мануалы</a>
+            </div>
+
+            <div class="hibernate-alert" style="text-align: left;">
+                <strong>Важная рекомендация по сну:</strong> используйте <strong>гибернацию (S4)</strong> вместо обычного сна <code>S0 Modern Standby</code>. Графический драйвер Intel нестабильно удерживает запущенные игры во сне, а последняя версия <code>Optimize-Handheld</code> больше не переключает S0/S4 автоматически (кнопки и таймеры настраиваются в <code>CarbonLake</code> и параметрах Windows).
             </div>
         </div>
     </section>
 
-    <!-- Сравнение конфигураций -->
-
-    <!-- Кастомные разрешения -->
-    <section id="resolutions">
+    <section id="carbonlake">
         <div class="container">
             <div class="section-header">
-                <h2>Кастомные разрешения 16:10 (1600x1000 и 1536x960)</h2>
-                <p>Режимы с кратностью 1.20x и 1.25x заменяют дробные 1050p и 900p, снижая нагрузку на GPU без размытия.</p>
+                <h2>CarbonLake: единый центр управления</h2>
+                <p>Модульная система для MSI Claw 8 AI+ (A2VM / Lunar Lake): фоновая служба на <code>.NET 10</code>, нативный виджет Xbox Game Bar и встроенный безрамочный OSD без сторонних оверлеев.</p>
             </div>
 
-            <div class="res-grid">
-                <div class="res-card">
-                    <div>
-                        <div class="res-header">
-                            <span class="res-title">1600x1000 (1000p)</span>
-                            <span class="res-scale">Кратность 1.20x</span>
+            <div class="app-card">
+                <div class="app-card-header">
+                    <span class="app-badge">MSI_ACPI • Intel IGCL • ControlLib.dll • Xbox Game Bar</span>
+                    <h3>Одна система вместо набора отдельных утилит</h3>
+                </div>
+                <div class="app-text">
+                    <p>
+                        <code>CarbonLake</code> работает напрямую через <code>MSI_ACPI</code>, USB HID, <code>ControlLib.dll</code> / IGCL и нативные API Windows.
+                        Без <code>WinRing0</code>, без драйверов эмуляции <code>ViGEm</code> / <code>VIIPER</code> и без необходимости отключать «Целостность памяти» (HVCI).
+                    </p>
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <strong>Вкладка «Главная»</strong>
+                            Яркость, громкость, <code>PL1</code> / <code>PL2</code>, <code>PL2 = PL1 + 1W</code>, <code>CPU Boost</code>, тонкий тюнинг (EPP, парковка и частоты ядер), быстрые плитки <code>OSD</code>, <code>OptiScaler</code>, <code>Desktop</code>, <code>Гироскоп</code>, <code>Клавиатура</code>, <code>Закрыть игру</code> и <code>Alt + Enter</code>.
                         </div>
-                        <div class="res-math">1920 / 1.20 = 1600 | 1200 / 1.20 = 1000</div>
-                        <p class="res-desc">Альтернатива 1680x1050. Четкость близка к 1200p при снижении нагрузки на GPU на 30.5%.</p>
-                        <ul class="res-bullets">
-                            <li>Промежуточная ступень между 1200p и 900p</li>
-                            <li>Нагрузка на видеочип: -30.5%</li>
-                            <li>Шаг 1.20x для темпоральных апскейлеров</li>
-                            <li>Пропорции 16:10 без черных полос</li>
-                        </ul>
+                        <div class="feature-item">
+                            <strong>Вкладка «Экран»</strong>
+                            Профили VRR (<code>48..120</code>, <code>60..120</code>, <code>Off</code>) и LFC, разрешения <code>1920x1200</code> / <code>1600x1000</code> / <code>1536x960</code>, автоповорот, пять опций Intel IGCL (<code>Low Latency</code>, <code>Frame Sync</code>, <code>XeFG</code>, <code>Sharpness</code>, <code>Scaling</code>) и подсветка <code>Ambilight</code>.
+                        </div>
+                        <div class="feature-item">
+                            <strong>Вкладка «Охлаждение»</strong>
+                            Живая телеметрия температур и оборотов, общая 6-точечная кривая для обоих вентиляторов (включая снятие лимита 75%) и удержание кривой после пробуждения.
+                        </div>
+                        <div class="feature-item">
+                            <strong>Вкладка «Ещё» и управление</strong>
+                            Лимит заряда батареи (<code>60 / 80 / 100%</code>), отдельные кнопки <code>Сон</code> и <code>Гибернация</code>, перехват кнопки MSI для быстрого переключения режима <code>Мышь / Геймпад</code> и виброотклик экранной клавиатуры.
+                        </div>
+                    </div>
+                    <div class="note-box" style="margin-top: 18px;">
+                        <strong>Статус проекта:</strong> текущая версия исходников <code>0.9.0.1</code> (служба <code>CarbonLake.Service</code>, виджет <code>CarbonLake.Widget</code>, установщик <code>CarbonLakeSetup.iss</code>). Публичный релиз готовится, следите за обновлениями профиля.
+                    </div>
+                    <div class="app-actions" style="margin-top: 16px;">
+                        <a href="guides/software-choice.html" class="btn btn-primary">Почему CarbonLake →</a>
+                        <a href="https://github.com/carbonumbrella" target="_blank" class="btn btn-secondary">Профиль @carbonumbrella на GitHub</a>
                     </div>
                 </div>
-
-                <div class="res-card">
-                    <div>
-                        <div class="res-header">
-                            <span class="res-title">1536x960 (960p)</span>
-                            <span class="res-scale">Кратность 1.25x (80%)</span>
-                        </div>
-                        <div class="res-math">1920 * 0.80 = 1536 | 1200 * 0.80 = 960</div>
-                        <p class="res-desc">Альтернатива 1440x900: ровно 80% от 1200p, точная сетка под Intel XeSS и AMD FSR.</p>
-                        <ul class="res-bullets">
-                            <li>Нагрузка на видеочип: -36%</li>
-                            <li>Четкие шрифты и интерфейс</li>
-                            <li>Кратность 1.25x (80%) для апскейлеров</li>
-                            <li>Полная поддержка 120 Гц и VRR 48:120 Гц</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="note-box" style="margin-bottom: 24px;">
-                <strong>Оба режима сразу:</strong> 1600x1000 и 1536x960 добавляются одновременно и доступны в Windows, играх и меню ClawTweaks.
-            </div>
-
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                <a href="https://github.com/carbonumbrella/handheld-resolution-pack/releases/tag/v1.0.1" target="_blank" class="btn btn-primary">Скачать Claw Resolution Pack (v1.0.1 ZIP)</a>
-                <a href="guides/game-tuning.html#render-resolutions" class="btn btn-secondary">Руководство по масштабированию →</a>
-                <a href="https://github.com/carbonumbrella/handheld-resolution-pack" target="_blank" class="btn btn-secondary">Исходный код на GitHub</a>
             </div>
         </div>
     </section>
 
-    <!-- Очистка ОС -->
     <section id="optimize">
         <div class="container">
             <div class="section-header">
                 <h2>Очистка и тюнинг Windows: Optimize-Handheld</h2>
-                <p>Скрипт настройки Windows 10/11 по журналу изменений MSI Claw 8 AI+.</p>
+                <p>Скрипт безопасной очистки и базовой настройки Windows 10/11 с журналом изменений и полным откатом <code>Undo</code>.</p>
             </div>
 
             <div class="opt-grid">
                 <div class="opt-card">
                     <span class="opt-badge std">Уровень Standard</span>
                     <h3>Базовая оптимизация</h3>
-                    <p>Безопасный набор: убирает лишние компоненты, не затрагивая игровой стек.</p>
+                    <p>Безопасный набор, не затрагивающий игровой стек и системные службы.</p>
                     <ul class="opt-list">
-                        <li>• Удаление Recall и Copilot</li>
-                        <li>• Отключение телеметрии и службы DiagTrack</li>
-                        <li>• Гибернация S4: отключение S0, автогибернация (10м DC / 60м AC), кнопки на гибернацию</li>
-                        <li>• Фиксированный pagefile 16 ГБ (16384 МБ) от вылетов DXGI</li>
-                        <li>• GPU-масштабирование Maintain Aspect Ratio</li>
-                        <li>• Экранная клавиатура на входе (отключение ARSO)</li>
+                        <li>• Удаление лишних встроенных приложений, Copilot и отключение рекламы/Bing в меню «Пуск»</li>
+                        <li>• Отключение телеметрии и службы <code>DiagTrack</code></li>
+                        <li>• Отключение быстрого запуска и раскрытие скрытых настроек питания (таймеры и кнопки не трогает: они остаются за <code>CarbonLake</code>)</li>
+                        <li>• Фиксированный <code>pagefile</code> 16 ГБ (16384 МБ)</li>
+                        <li>• Масштабирование GPU <code>Maintain Aspect Ratio</code></li>
+                        <li>• Экранная клавиатура на экране входа (отключение ARSO)</li>
                     </ul>
                 </div>
 
                 <div class="opt-card">
-                    <span class="opt-badge full">Уровень Full</span>
+                    <span class="opt-badge full">Уровень Full и опции</span>
                     <h3>Глубокая разгрузка</h3>
-                    <p>Standard плюс второстепенные службы и устаревшие приложения.</p>
+                    <p><code>Standard</code> плюс второстепенные компоненты и опциональные категории с отдельным запросом.</p>
                     <ul class="opt-list">
                         <li>• Блокировка синхронизации OneDrive</li>
-                        <li>• Отключение автозапуска Intel Graphics и Logitech Options+ (плюс опционально Intel DSA и аудиоэффекты DTS/intelliGo)</li>
-                        <li>• Удаление WMIC, Media Player, Phone Link и Maps</li>
+                        <li>• Отключение автозапуска трея Intel Graphics и Logitech Options+</li>
+                        <li>• Удаление WMIC, Phone Link, Maps, Media Player и других редких приложений</li>
+                        <li>• Опционально: <code>VendorDSA</code>, <code>VendorAudio</code> (DTS/intelliGo) и <code>WindowsWorkload</code> (Recall / Click to Do)</li>
                     </ul>
                 </div>
 
                 <div class="opt-card">
                     <span class="opt-badge save">Check savings и BitLocker</span>
                     <h3>Замер и шифрование</h3>
-                    <p>Оценка экономии без прав администратора и отключение BitLocker.</p>
+                    <p>Контроль реальной экономии без прав администратора и снятие шифрования диска C:.</p>
                     <ul class="opt-list">
-                        <li>• Сравнение RAM и места на SSD до/после</li>
-                        <li>• Список убранных фоновых процессов</li>
-                        <li>• Пункт 6: дешифровка BitLocker на диске C:</li>
+                        <li>• Пункт 5: сравнение занятой RAM, свободного места на SSD и убранных процессов</li>
+                        <li>• Пункт 6: проверка и фоновое отключение BitLocker на системном диске C:</li>
+                        <li>• Перед каждым применением создаётся <code>state-*.json</code> для отката <code>Undo</code></li>
                     </ul>
                 </div>
             </div>
 
             <div class="note-box" style="margin-bottom: 24px;">
-                <strong>Белый список:</strong> Скрипт не трогает Xbox, Game Bar, Gaming Services, Microsoft Store, Defender, видеодрайверы, MSI Center M, ClawTweaks и HidHide. Любое изменение откатывается пунктом <code>Undo</code>.
+                <strong>Белый список:</strong> скрипт не трогает Xbox, Game Bar, Gaming Services, Microsoft Store, <code>winget</code>, Windows Update, Defender, драйверы и <code>CarbonLake</code>. Режим сна <code>S0/S4</code> актуальная версия не переключает: гибернацию рекомендуется настраивать вручную или через <code>CarbonLake</code>.
             </div>
 
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                <a href="https://github.com/carbonumbrella/optimize-handheld/releases" target="_blank" class="btn btn-primary">Скачать Optimize-Handheld (v1.2.0 ZIP)</a>
-                <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank" class="btn btn-secondary">Репозиторий на GitHub</a>
+                <a href="https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip" target="_blank" class="btn btn-primary">Скачать HandheldTune.zip</a>
+                <a href="https://github.com/carbonumbrella/optimize-handheld/releases" target="_blank" class="btn btn-secondary">Все релизы на GitHub</a>
+                <a href="https://github.com/carbonumbrella/optimize-handheld" target="_blank" class="btn btn-secondary">Репозиторий Optimize-Handheld</a>
             </div>
         </div>
     </section>
 
-    <!-- Утилиты -->
-    <section id="apps">
-        <div class="container">
-            <div class="section-header">
-                <h2>Утилиты для MSI Claw</h2>
-                <p>Инструменты с открытым кодом под аппаратные особенности консоли.</p>
-            </div>
-
-            <!-- SaySo -->
-            <div class="app-card">
-                <div class="app-card-header">
-                    <span class="app-badge">Whisper • Intel NPU • Push-to-Talk</span>
-                    <h3>SaySo: Голосовой помощник и диктовка</h3>
-                </div>
-                <div class="app-card-content">
-                    <div class="app-img-wrap">
-                        <img src="assets/img/sayso-main.png" alt="Окно настроек SaySo на MSI Claw">
-                    </div>
-                    <div class="app-text">
-                        <p>Локальная диктовка и голосовое управление на Intel NPU (<code>small int8</code> и <code>large-v3-turbo fp16</code>), привязка лепестков M1/M2 и управление профилями игр без облака.</p>
-                        <div class="app-actions">
-                            <a href="https://github.com/carbonumbrella/sayso" target="_blank" class="btn btn-secondary">Репозиторий SaySo на GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ClawAmbilight -->
-            <div class="app-card">
-                <div class="app-card-header">
-                    <span class="app-badge">HID 0x0F • DXGI Desktop Duplication • ~1.5% CPU</span>
-                    <h3>ClawAmbilight: Динамическая подсветка стиков</h3>
-                </div>
-                <div class="app-card-content">
-                    <div class="app-img-wrap">
-                        <img src="assets/img/ambilight-main.png" alt="Панель ClawAmbilight">
-                    </div>
-                    <div class="app-text">
-                        <p>Подсветка колец стиков и кнопок ABXY по цветам экрана через DXGI и запись HID <code>0x0F</code> в RAM контроллера без износа флеш-памяти (~1.5% одного ядра CPU).</p>
-                        <div class="app-actions">
-                            <a href="https://github.com/carbonumbrella/claw-ambilight" target="_blank" class="btn btn-secondary">Репозиторий ClawAmbilight на GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- kbdhaptic -->
-            <div class="app-card">
-                <div class="app-card-header">
-                    <span class="app-badge">XInput Haptics • WinRT • Auto-Rotate</span>
-                    <h3>kbdhaptic: Виброотклик и автоповорот</h3>
-                </div>
-                <div class="app-card-content">
-                    <div class="app-img-wrap">
-                        <img src="assets/img/kbdhaptic-main.png" alt="Окно конфигурации kbdhaptic">
-                    </div>
-                    <div class="app-text">
-                        <p>Тактильный виброотклик экранной клавиатуры (XInput), навигация в Проводнике геймпадом и исправление автоповорота экрана в Windows 11.</p>
-                        <div class="app-actions">
-                            <a href="https://github.com/carbonumbrella/kbdhaptic" target="_blank" class="btn btn-secondary">Репозиторий kbdhaptic на GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ArcSyncSwitch -->
-            <div class="app-card">
-                <div class="app-card-header">
-                    <span class="app-badge">ControlLib.dll • D3DKMT • 48..120 Hz • 0% в фоне</span>
-                    <h3>ArcSyncSwitch: Профили Intel Arc Sync и LFC</h3>
-                </div>
-                <div class="app-card-content">
-                    <div class="app-img-wrap">
-                        <img src="assets/img/arcsync-preview.png" alt="Окно управления ArcSyncSwitch">
-                    </div>
-                    <div class="app-text">
-                        <p>Переключает профиль VRR на 48..120 Гц через <code>ControlLib.dll</code> и управляет флагами LFC через <code>D3DKMTEscape</code> без правок EDID и фонового процесса.</p>
-                        <div class="app-actions">
-                            <a href="https://github.com/carbonumbrella/arcsync-switch" target="_blank" class="btn btn-secondary">Репозиторий ArcSyncSwitch на GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ClawSleep -->
-            <div class="app-card">
-                <div class="app-card-header">
-                    <span class="app-badge">Modern Standby • S4 • Kernel-Power 507 • v0.9.0 beta</span>
-                    <h3>ClawSleep: Режимы сна, гибернация и аудит пробуждений</h3>
-                </div>
-                <div class="app-card-content">
-                    <div class="app-img-wrap">
-                        <img src="assets/img/clawsleep-ru.png" alt="Окно управления ClawSleep">
-                    </div>
-                    <div class="app-text">
-                        <p>Настройка профилей сна (<code>Портативный</code>, <code>Гибернация</code>, <code>Сон везде</code>), раздельные таймеры для сети и батареи, аудит устройств и задач <code>WakeToRun</code>, а также журнал пробуждений из <code>Kernel-Power 507</code> без фоновых служб.</p>
-                        <div class="app-actions">
-                            <a href="https://github.com/carbonumbrella/claw-sleep" target="_blank" class="btn btn-secondary">Репозиторий ClawSleep на GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Сторонние компоненты -->
-    <section>
+    <section id="opticlick">
         <div class="container">
             <div class="external-box">
                 <div class="external-text">
-                    <span class="app-badge" style="background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border-color: rgba(239, 68, 68, 0.3);">Сторонняя интеграция</span>
-                    <h3>Виджет ClawTweaks для Xbox Game Bar</h3>
-                    <p>Управление TDP (PL1/PL2), кривыми вентиляторов, лимитами FPS и профилями геймпада. Пакет разрешений патчит его список режимов, а SaySo управляет профилями через pipe.</p>
-                </div>
-                <div>
-                    <a href="https://github.com/enterTheVoidCode/ClawTweaks" target="_blank" class="btn btn-secondary">Проект ClawTweaks на GitHub</a>
-                </div>
-            </div>
-
-            <div class="external-box" style="margin-top: 16px;">
-                <div class="external-text">
-                    <span class="app-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border-color: rgba(56, 189, 248, 0.3);">Сторонняя утилита</span>
+                    <span class="app-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border-color: rgba(56, 189, 248, 0.3);">Единственная сторонняя утилита</span>
                     <h3>OptiClick: автоматизация OptiScaler для XeSS и XeFG</h3>
-                    <p>Внедряет OptiScaler в игры с DLSS или FSR в один клик, подключая нативный Intel XeSS и генерацию кадров XeFG.</p>
+                    <p>Внедряет <code>OptiScaler</code> в игры с поддержкой DLSS или FSR в один клик, подключая аппаратный Intel XeSS (XMX) и нативную генерацию кадров XeFG.</p>
                 </div>
                 <div>
                     <a href="https://github.com/onehoon/OptiClick" target="_blank" class="btn btn-secondary">Проект OptiClick на GitHub</a>
@@ -1292,12 +1213,11 @@
         </div>
     </section>
 
-    <!-- База знаний и руководства -->
     <section id="guides">
         <div class="container">
             <div class="section-header">
-                <h2>База знаний и руководства</h2>
-                <p>Практические статьи по установке, экрану, питанию, памяти, играм и софту.</p>
+                <h2>База знаний и мануалы</h2>
+                <p>Шесть практических руководств, полностью переписанных под стек CarbonLake, Optimize-Handheld и OptiClick.</p>
             </div>
 
             <div class="guides-grid">
@@ -1305,7 +1225,7 @@
                     <div>
                         <span class="card-badge badge-power">Установка с нуля</span>
                         <h3>Пошаговая установка: от чистой Windows 11 до игр</h3>
-                        <p>Драйверы, MSI Center M, разблокировка кулеров >75%, ClawTweaks, очистка ОС, BitLocker и разрешения 16:10.</p>
+                        <p>Драйверы, запуск Optimize-Handheld, настройка CarbonLake, гибернация S4 и подключение OptiClick.</p>
                     </div>
                     <span class="read-link" style="color: var(--accent-green);">Читать гайд →</span>
                 </a>
@@ -1313,8 +1233,8 @@
                 <a href="guides/vrr-display.html" class="portal-guide-card">
                     <div>
                         <span class="card-badge badge-vrr">Дисплей и VRR</span>
-                        <h3>Экран и VRR: DisplayID 2.0, ArcSyncSwitch и LFC</h3>
-                        <p>Профили драйвера 60..120 и 48..120 Гц, LFC, отсечка 116 FPS, влияние оверлеев и калибровка ICC.</p>
+                        <h3>Экран, VRR (48..120 Гц), LFC и разрешения 16:10</h3>
+                        <p>Управление профилями VRR и LFC через CarbonLake, режимы 1600x1000 и 1536x960, отсечка 116 FPS и калибровка 6500K.</p>
                     </div>
                     <span class="read-link">Читать руководство →</span>
                 </a>
@@ -1322,8 +1242,8 @@
                 <a href="guides/power-and-sleep.html" class="portal-guide-card">
                     <div>
                         <span class="card-badge badge-power">Питание и сон</span>
-                        <h3>Питание, гибернация S4 и теплопакет (TDP)</h3>
-                        <p>Переход с S0 на S4, ориентир 20-21 Вт, правило PL2 = PL1 + 1W, настройка буста CPU, кривые кулеров и БП 100 Вт.</p>
+                        <h3>Гибернация S4, TDP (PL1/PL2) и кривая кулеров</h3>
+                        <p>Почему драйвер Intel плохо держит игры во сне S0, как перейти на гибернацию, настройка PL1/PL2 и снятие лимита 75%.</p>
                     </div>
                     <span class="read-link">Читать руководство →</span>
                 </a>
@@ -1331,26 +1251,26 @@
                 <a href="guides/memory-and-stability.html" class="portal-guide-card">
                     <div>
                         <span class="card-badge badge-memory">Память и стабильность</span>
-                        <h3>Память GPU, pagefile 16 ГБ и ядро</h3>
-                        <p>LPDDR5x MoP, пул Shared VRAM, фиксация 16 ГБ pagefile против вылетов DXGI, BitLocker, EC Reset и BIOS.</p>
+                        <h3>Память GPU, pagefile 16 ГБ, BitLocker и BIOS</h3>
+                        <p>Архитектура LPDDR5x, Shared GPU Memory, фиксированный pagefile, почему HVCI больше не нужно отключать, EC Reset.</p>
                     </div>
                     <span class="read-link">Читать руководство →</span>
                 </a>
 
                 <a href="guides/software-choice.html" class="portal-guide-card" style="border-color: rgba(168, 85, 247, 0.35); background: linear-gradient(180deg, rgba(168, 85, 247, 0.06) 0%, var(--bg-card) 100%);">
                     <div>
-                        <span class="card-badge" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); border: 1px solid rgba(168, 85, 247, 0.3);">Управляющий софт</span>
-                        <h3>ClawTweaks, MSI Center M и HandheldCompanion</h3>
-                        <p>Сравнение нагрузки на память и EC, лаунчер FSE, эмуляция геймпадов, гироскоп и лимит заряда батареи.</p>
+                        <span class="card-badge" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); border: 1px solid rgba(168, 85, 247, 0.3);">Архитектура</span>
+                        <h3>Почему CarbonLake заменяет старый софт</h3>
+                        <p>Сравнение с MSI Center M, ClawTweaks и HandheldCompanion по нагрузке, безопасности ядра и удобству Game Bar.</p>
                     </div>
                     <span class="read-link" style="color: var(--accent-purple);">Читать сравнение →</span>
                 </a>
 
                 <a href="guides/game-tuning.html" class="portal-guide-card" style="border-color: rgba(0, 210, 255, 0.35); background: linear-gradient(180deg, rgba(0, 210, 255, 0.06) 0%, var(--bg-card) 100%);">
                     <div>
-                        <span class="card-badge" style="background: rgba(0, 210, 255, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 210, 255, 0.3);">Игровая оптимизация</span>
-                        <h3>Настройка игр: апскейлинг, генерация и FPS</h3>
-                        <p>Intel XeSS (XMX) против FSR, OptiClick, LSFG, Low Latency On/Boost, лимиты FPS и разрешения 16:10.</p>
+                        <span class="card-badge" style="background: rgba(0, 210, 255, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 210, 255, 0.3);">Игровая настройка</span>
+                        <h3>Настройка игр: XeSS, OptiClick, Low Latency и FPS</h3>
+                        <p>Выбор апскейлера, нативная генерация XeFG, лимиты кадров под VRR, разрешения 16:10 и Endurance Gaming.</p>
                     </div>
                     <span class="read-link" style="color: var(--accent-cyan);">Читать руководство →</span>
                 </a>
@@ -1358,45 +1278,31 @@
         </div>
     </section>
 
-    <!-- Калибровка -->
     <section id="calibration">
         <div class="container">
             <div class="section-header">
-                <h2>Калибровка и системные твики</h2>
-                <p>Точечные правки для экрана, клавиатуры входа и охлаждения.</p>
+                <h2>Калибровка экрана (опционально)</h2>
+                <p>Готовый цветовой профиль ICC для штатной матрицы CSW PN8007QB1-2 (цель 6500K sRGB вместо холодных заводских ~7852K).</p>
             </div>
 
-            <div class="calib-grid">
+            <div class="calib-grid" style="grid-template-columns: 1fr;">
                 <div class="calib-card">
                     <h3>Профиль экрана CSW PN8007QB1-2</h3>
-                    <p>Теплый профиль ICC от Notebookcheck (6500K sRGB вместо заводских ~7852K).</p>
+                    <p>Опциональный файл калибровки от Notebookcheck. Не требует установки сторонних программ: загружается штатным механизмом Windows (<code>Calibration Loader</code>).</p>
                     <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                         <a href="assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm" class="btn-download-link">Скачать ICM (26 КБ)</a>
                         <a href="https://www.notebookcheck.net/MSI-Claw-8-AI-review-The-best-gaming-handheld-thanks-to-Intel-Lunar-Lake.974004.0.html" target="_blank" style="font-size: 0.85rem; color: var(--text-muted);">Обзор Notebookcheck ↗</a>
                     </div>
                 </div>
-
-                <div class="calib-card">
-                    <h3>Клавиатура на экране входа</h3>
-                    <p>Отключение политики ARSO предотвращает сворачивание сенсорной клавиатуры при вводе PIN.</p>
-                </div>
-
-                <div class="calib-card">
-                    <h3>Разблокировка кривой кулеров</h3>
-                    <p>Переключатель <code>Extended range &gt;75</code> в ClawTweaks и подъем точек 80°C/88°C с 67%/75% до 85%/120%.</p>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- Центр загрузки -->
-
-    <!-- Подвал -->
     <footer>
         <div class="container footer-content">
             <div>
                 <p>MSI Claw Suite • Автор: <a href="https://github.com/carbonumbrella" target="_blank">carbonumbrella</a></p>
-                <p style="font-size: 0.8rem; margin-top: 4px;">Лицензия MIT. Проверено на MSI Claw 8 AI+ (Windows 11 Home SL 24H2/25H2).</p>
+                <p style="font-size: 0.8rem; margin-top: 4px;">Лицензия MIT. Стек проверен на MSI Claw 8 AI+ (A2VM, Windows 11 Home SL 25H2).</p>
             </div>
             <div>
                 <a href="#" style="color: var(--text-subtle);">Наверх ↑</a>
