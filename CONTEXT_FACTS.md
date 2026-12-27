@@ -173,3 +173,13 @@ Intel graphics driver manages Variable Refresh Rate (VRR / Intel Arc Sync) throu
 6. **Setup, White Point, Prose Compression & Repository Docs**:
    - Removed duplicate `Win + Ctrl + Shift + B` driver restart step after `Run_As_Admin.cmd`, added `ArcSyncSwitch` and `Fast Boot` off note to `setup-guide`.
    - Updated factory white point reference to Notebookcheck's measured `~7852K`, aligned footer Windows version (`24H2/25H2`), added `game-tuning.html` to `msi-claw-suite/AGENTS.md`, and tightened all 14 HTML pages while preserving technical details.
+
+---
+
+## 9. Active Stack & Release Repositories (Updated 2026-12-27)
+
+- **Active Portal Stack**: `CarbonLake` + `Optimize-Handheld` + third-party `OptiClick` (no `ClawHub`, no legacy standalone utilities on the portal).
+- **CarbonLake Releases**: Public releases are hosted in the dedicated repository `https://github.com/carbonumbrella/CarbonLake-Releases` (evergreen latest release URL: `https://github.com/carbonumbrella/CarbonLake-Releases/releases/latest`). Source code lives in the private repository `carbonumbrella/CarbonLake-private`.
+- **Optimize-Handheld Releases**: `https://github.com/carbonumbrella/optimize-handheld` (evergreen latest release URL: `https://github.com/carbonumbrella/optimize-handheld/releases/latest`). No longer switches S0/S4 automatically; hibernation (S4) remains recommended because the Intel graphics driver does not reliably hold running games in S0 Modern Standby.
+- **OptiClick (Third-Party)**: `https://github.com/onehoon/OptiClick`.
+- **Portal Repository (`msi-claw-suite`)**: `https://github.com/carbonumbrella/msi-claw-suite` (GitHub Pages: `https://carbonumbrella.github.io/msi-claw-suite/`). Avoid hardcoding specific release versions on the portal.
