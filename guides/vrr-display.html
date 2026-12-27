@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Экран, VRR (48..120 Гц), LFC и разрешения 16:10 на MSI Claw</title>
-    <meta name="description" content="Настройка VRR 48..120 Гц, LFC, разрешений 1600x1000 и 1536x960 и калибровка 6500K через CarbonLake.">
+    <title>Экран, VRR (48..120 Гц) и LFC на MSI Claw</title>
+    <meta name="description" content="Настройка VRR 48..120 Гц, LFC и калибровка 6500K через CarbonLake.">
     <link rel="icon" type="image/png" href="../assets/img/favicon.png">
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <style>
@@ -635,7 +635,7 @@
 
         <article>
             <div class="article-header">
-                <h1>Экран, переменная частота VRR и разрешения 16:10</h1>
+                <h1>Экран и переменная частота VRR</h1>
                 <p class="article-meta">Как раскрыть штатную матрицу CSW PN8007QB1-2 средствами CarbonLake без правок EEPROM.</p>
             </div>
             <h2>1. Матрица CSW PN8007QB1-2 и DisplayID 2.0</h2>
@@ -680,44 +680,7 @@
     <li><strong>Внимание к оверлеям:</strong> активные оверлеи статистики (FPS HUD, RTSS) способны нарушать плавность кадра около 60 FPS. В <code>CarbonLake</code> доступен собственный OSD, а <code>RTSS</code> подключается опционально.</li>
 </ul>
 
-<h2>4. Разрешения 16:10 (1600x1000 и 1536x960)</h2>
-<p>На вкладке <strong>Экран</strong> в <code>CarbonLake</code> доступны три согласованных режима 16:10 без чёрных полос и искажения пропорций:</p>
-<div class="table-scroll">
-<table>
-    <thead>
-        <tr>
-            <th>Разрешение</th>
-            <th>Масштаб к 1200p</th>
-            <th>Снижение нагрузки GPU</th>
-            <th>Назначение</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>1920x1200</code></td>
-            <td><code>1.00x</code></td>
-            <td>0%</td>
-            <td>Рабочий стол, лёгкие игры и инди.</td>
-        </tr>
-        <tr>
-            <td><code>1600x1000</code></td>
-            <td><code>1.20x</code></td>
-            <td>~30.5%</td>
-            <td>Компромисс между резкостью 1200p и производительностью.</td>
-        </tr>
-        <tr>
-            <td><code>1536x960</code></td>
-            <td><code>1.25x</code> (80%)</td>
-            <td>~36%</td>
-            <td>Тяжёлые AAA-игры в паре с XeSS или FSR.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<p class="table-scroll-hint">← Прокрутите таблицу вбок →</p>
-<p>В скрипте <code>Optimize-Handheld</code> для корректной работы пониженных разрешений выставляется масштабирование GPU <code>Maintain Aspect Ratio</code>.</p>
-
-<h2>5. Цветовой профиль 6500K (опционально)</h2>
+<h2>4. Цветовой профиль 6500K (опционально)</h2>
 <p>Заводская точка белого матрицы составляет около <code>7852K</code> (заметный уход в холодный синий). Вы можете скачать готовый профиль <a href="../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">PN8007QB1_2_cal.icm (26 КБ)</a> (по измерениям Notebookcheck, цель 6500K sRGB) и загрузить его через стандартное «Управление цветом» Windows без дополнительных утилит.</p>
         </article>
     </main>

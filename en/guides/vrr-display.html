@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Display, VRR (48..120 Hz), LFC and 16:10 modes on MSI Claw</title>
-    <meta name="description" content="Configure 48..120 Hz VRR, LFC, 1600x1000 and 1536x960 modes, and optional 6500K calibration with CarbonLake.">
+    <title>Display, VRR (48..120 Hz) and LFC on MSI Claw</title>
+    <meta name="description" content="Configure 48..120 Hz VRR, LFC, and optional 6500K calibration with CarbonLake.">
     <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
     <style>
@@ -635,7 +635,7 @@
 
         <article>
             <div class="article-header">
-                <h1>Display, Variable Refresh Rate (VRR) and 16:10 modes</h1>
+                <h1>Display and Variable Refresh Rate (VRR)</h1>
                 <p class="article-meta">Unlock the full CSW PN8007QB1-2 panel range through CarbonLake without editing EEPROM.</p>
             </div>
             <h2>1. CSW PN8007QB1-2 panel and DisplayID 2.0</h2>
@@ -680,44 +680,7 @@
     <li><strong>Statistics overlays:</strong> active FPS/telemetry overlays (including RTSS) can affect 60 FPS frame pacing. <code>CarbonLake</code> includes a built-in OSD and supports <code>RTSS</code> as an option.</li>
 </ul>
 
-<h2>4. 16:10 resolutions (1600x1000 and 1536x960)</h2>
-<p>The <strong>Display</strong> tab in <code>CarbonLake</code> offers three clean 16:10 modes with no black bars or aspect distortion:</p>
-<div class="table-scroll">
-<table>
-    <thead>
-        <tr>
-            <th>Resolution</th>
-            <th>Scale vs 1200p</th>
-            <th>GPU load reduction</th>
-            <th>Best fit</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>1920x1200</code></td>
-            <td><code>1.00x</code></td>
-            <td>0%</td>
-            <td>Desktop, indies, and light titles.</td>
-        </tr>
-        <tr>
-            <td><code>1600x1000</code></td>
-            <td><code>1.20x</code></td>
-            <td>~30.5%</td>
-            <td>Middle step between 1200p sharpness and higher FPS.</td>
-        </tr>
-        <tr>
-            <td><code>1536x960</code></td>
-            <td><code>1.25x</code> (80%)</td>
-            <td>~36%</td>
-            <td>Heavy AAA titles paired with XeSS or FSR.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<p class="table-scroll-hint">← Scroll table horizontally →</p>
-<p><code>Optimize-Handheld</code> sets GPU scaling to <code>Maintain Aspect Ratio</code> so reduced resolutions scale properly.</p>
-
-<h2>5. Optional 6500K color profile</h2>
+<h2>4. Optional 6500K color profile</h2>
 <p>The factory white point measures around <code>7852K</code> (cool blue tint). You can download <a href="../../assets/calib/PN8007QB1_2_cal.icm" download="PN8007QB1_2_cal.icm">PN8007QB1_2_cal.icm (26 KB)</a> (measured by Notebookcheck targeting 6500K sRGB) and load it through native Windows Color Management with no extra apps.</p>
         </article>
     </main>
