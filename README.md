@@ -19,7 +19,8 @@ The stack is streamlined to two in-house projects and one third-party tool:
 ## Links
 
 - Portal: [https://carbonumbrella.github.io/msi-claw-suite/](https://carbonumbrella.github.io/msi-claw-suite/)
-- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld) ([HandheldTune.zip](https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip))
+- [CarbonLake-Releases](https://github.com/carbonumbrella/CarbonLake-Releases) ([latest release](https://github.com/carbonumbrella/CarbonLake-Releases/releases/latest))
+- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld) ([latest release](https://github.com/carbonumbrella/optimize-handheld/releases/latest))
 - Third-party utility: [OptiClick](https://github.com/onehoon/OptiClick)
 
 ## License

@@ -19,7 +19,8 @@
 ## Ссылки
 
 - Сайт проекта: [https://carbonumbrella.github.io/msi-claw-suite/](https://carbonumbrella.github.io/msi-claw-suite/)
-- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld) ([HandheldTune.zip](https://github.com/carbonumbrella/optimize-handheld/releases/latest/download/HandheldTune.zip))
+- [CarbonLake-Releases](https://github.com/carbonumbrella/CarbonLake-Releases) ([последний релиз](https://github.com/carbonumbrella/CarbonLake-Releases/releases/latest))
+- [Optimize-Handheld](https://github.com/carbonumbrella/optimize-handheld) ([последний релиз](https://github.com/carbonumbrella/optimize-handheld/releases/latest))
 - Сторонняя утилита: [OptiClick](https://github.com/onehoon/OptiClick)
 
 ## Лицензия
